@@ -1,3 +1,84 @@
+/* Escenario de ancho completo: el degradado cubre todo el fondo de la presentación */
+.stage {
+  position: relative;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--accent) 12%, transparent), transparent 90%);
+  /* se funde con el fondo al llegar al final de la sección */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+/* Dos luces que se desplazan muy despacio, como el modo cine de YouTube */
+.backdrop::before,
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  will-change: transform, opacity;
+}
+
+.backdrop::before {
+  background: radial-gradient(ellipse 70% 60% at 50% 72%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%);
+  animation: ambient-a 16s ease-in-out infinite alternate;
+}
+
+.backdrop::after {
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 90%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 80% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  animation: ambient-b 22s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-a {
+  from {
+    transform: translate(-4%, 3%) scale(1);
+    opacity: 0.75;
+  }
+  to {
+    transform: translate(4%, -3%) scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes ambient-b {
+  from {
+    transform: translate(3%, -2%) scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-4%, 3%) scale(0.96);
+    opacity: 0.7;
+  }
+}
+
+/* Al bajar hacia "Sobre mí": se mantiene un momento y luego se desvanece (si el navegador lo soporta) */
+@supports (animation-timeline: scroll()) {
+  .backdrop {
+    animation: backdrop-fade linear both;
+    animation-timeline: scroll(root);
+    animation-range: 20vh 85vh;
+  }
+}
+
+@keyframes backdrop-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Sin movimiento si la persona pidió reducirlo: queda el degradado fijo */
+@media (prefers-reduced-motion: reduce) {
+  .backdrop::before,
+  .backdrop::after {
+    animation: none;
+  }
+}
+
 .hero {
   position: relative;
   max-width: var(--container);
@@ -8,8 +89,15 @@
   overflow: hidden;
 }
 
+.text {
+  /* Permite medir el nombre según el ancho de esta columna (unidades cqw) */
+  container-type: inline-size;
+}
+
 .name {
-  font-size: var(--text-3xl);
+  /* Nombre y apellido en una sola línea: el tamaño se ajusta al ancho disponible */
+  font-size: clamp(2rem, 11cqw, 4.5rem);
+  white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
@@ -27,15 +115,28 @@
   margin-top: var(--space-5);
 }
 
-.portrait {
+.frame {
+  position: relative;
   width: min(80%, 380px);
-  height: auto;
   justify-self: center;
   /* difumina el borde inferior para que se funda con el fondo */
   mask-image: linear-gradient(to bottom, #000 80%, transparent);
 }
 
+.portrait {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Suaviza la foto sin alterarla: menos saturación y contraste, un toque cálido */
+  filter: saturate(0.8) contrast(0.94) brightness(0.98) sepia(0.1);
+}
+
 @media (min-width: 768px) {
+  .backdrop::before {
+    background: radial-gradient(ellipse 55% 75% at 72% 55%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%);
+  }
   .hero {
     grid-template-columns: 1.1fr 1fr;
     align-items: end;
@@ -46,7 +147,7 @@
     align-self: center;
     padding-bottom: var(--space-7);
   }
-  .portrait {
+  .frame {
     width: 100%;
     max-width: 480px;
     justify-self: end;
@@ -61,13 +162,6 @@
   /* El latín clásico se escribía solo en mayúsculas, con espacio amplio entre letras */
   text-transform: uppercase;
   letter-spacing: 0.18em;
-}
-
-.mottoTranslation {
-  margin-top: var(--space-2);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-  font-style: italic;
 }
 
 .disclaimer {

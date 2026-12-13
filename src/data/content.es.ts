@@ -12,9 +12,8 @@ export const es: Content = {
     aliasKanji: '無能',
     role: 'Analista operacional · Desarrollador junior en formación',
     motto: 'Labor omnia vincit',
-    mottoTranslation: 'El trabajo todo lo vence',
     about: [
-      'Tengo 28 años y soy un chico migrante del noroeste de Venezuela, hoy radicado en Santiago de Chile.',
+      'Tengo 28 años, migrante del noroeste de Venezuela, hoy radicado en Santiago de Chile.',
       'Soy emprendedor, autodidacta y entusiasta de los procesos operacionales.',
       'Llevo más de 4 años en operaciones B2B y BPO, gestionando incidencias y analizando flujos de trabajo en plataformas CRM, ERP e ITSM.',
       'Hoy estoy aprendiendo desarrollo de software para automatizar y ordenar esos procesos, y busco mi primera oportunidad como desarrollador junior.',
@@ -39,6 +38,13 @@ export const es: Content = {
       demoUrl: 'https://munou-user.github.io/',
       repoUrl: 'https://github.com/munou-user/munou-user.github.io',
       featured: true,
+    },
+    {
+      id: 'foto-video',
+      title: 'Fotografía y vídeo',
+      description:
+        'Colección de mis trabajos de fotografía y vídeo, donde practico composición, iluminación y edición. [CONFIRMAR: ¿qué proyecto es, qué herramientas usaste y qué aprendiste?]',
+      technologies: ['Fotografía', 'Edición de vídeo'],
     },
   ],
   skills: [
@@ -76,8 +82,7 @@ export const es: Content = {
     code: 'Código',
     skillsTitle: 'Habilidades',
     contactTitle: 'Contacto',
-    contactLead:
-      '¿Tienes una oferta o quieres conversar? Escríbeme por LinkedIn o usa el formulario.',
+    contactLead: '¿Tienes una oferta o quieres conversar? Escríbeme por LinkedIn o usa el formulario.',
     form: {
       name: 'Nombre',
       email: 'Tu correo (para responderte)',

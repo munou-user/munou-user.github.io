@@ -30,27 +30,35 @@
   --ease: 200ms ease;
 }
 
+/* Paleta: oscuro + crema mantecado + verde salvia del CV + terracota (guiño). Regla 60-30-10. */
+
 /* Tema oscuro (por defecto) */
 :root,
 :root[data-theme='dark'] {
   --bg: #111114;
   --surface: #1a1a1f;
-  --text: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --accent: #22d3ee;
+  --text: #f1e8cf;
+  --text-muted: #b9b19a;
+  --accent: #7fb58f;
   --accent-contrast: #111114;
-  --border: #2a2a31;
+  --accent-2: #e0875f;
+  --border: #2d2c2a;
+  --crest-field: #f1e8cf;
+  --crest-eagle: #17171a;
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --text: #18181b;
-  --text-muted: #52525b;
-  --accent: #0e7490;
+  --bg: #f6efdc;
+  --surface: #fbf7ea;
+  --text: #2b2a24;
+  --text-muted: #6b6757;
+  --accent: #3f6b4d;
   --accent-contrast: #ffffff;
-  --border: #e4e4e7;
+  --accent-2: #a8482a;
+  --border: #ddd3b8;
+  --crest-field: #ecdfb4;
+  --crest-eagle: #17171a;
   color-scheme: light;
 }
 

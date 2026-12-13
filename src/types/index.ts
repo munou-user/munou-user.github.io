@@ -10,8 +10,6 @@ export interface Profile {
   role: string
   /** Lema (frase principal del Hero). */
   motto: string
-  /** Traducción del lema, en letra pequeña. */
-  mottoTranslation: string
   about: string[]
   location: string
   portraitAlt: string

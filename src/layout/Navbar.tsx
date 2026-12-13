@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Icon } from '../components/Icon'
+import { ImperialCrest } from '../components/ImperialCrest'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -25,8 +26,8 @@ export function Navbar() {
   return (
     <header className={styles.header}>
       <div className={styles.bar}>
-        <a href="#inicio" className={styles.brand}>
-          {t.profile.name}
+        <a href="#inicio" className={styles.brand} aria-label={t.profile.name}>
+          <ImperialCrest size={34} />
         </a>
 
         <nav aria-label={t.ui.mainNav} className={`${styles.nav} ${open ? styles.open : ''}`}>

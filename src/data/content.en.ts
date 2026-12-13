@@ -12,7 +12,6 @@ export const en: Content = {
     aliasKanji: '無能',
     role: 'Operations analyst · Junior developer in training',
     motto: 'Labor omnia vincit',
-    mottoTranslation: 'Work conquers all',
     about: [
       "I'm 28 years old, a migrant from northwestern Venezuela, now based in Santiago, Chile.",
       "I'm an entrepreneur, a self-taught learner and an enthusiast of operational processes.",
@@ -39,6 +38,13 @@ export const en: Content = {
       demoUrl: 'https://munou-user.github.io/',
       repoUrl: 'https://github.com/munou-user/munou-user.github.io',
       featured: true,
+    },
+    {
+      id: 'foto-video',
+      title: 'Photography and video',
+      description:
+        'A collection of my photography and video work, where I practice composition, lighting and editing. [CONFIRM: which project is it, which tools did you use and what did you learn?]',
+      technologies: ['Photography', 'Video editing'],
     },
   ],
   skills: [

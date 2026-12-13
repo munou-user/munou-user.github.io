@@ -15,7 +15,7 @@
 
 .alias {
   align-self: center;
-  color: var(--accent);
+  color: var(--accent-2);
   opacity: 0;
   filter: blur(14px);
   transform: scale(0.94);
