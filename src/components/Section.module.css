@@ -1,0 +1,19 @@
+.section {
+  padding: var(--space-7) var(--space-4);
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: var(--space-8) var(--space-5);
+  }
+}

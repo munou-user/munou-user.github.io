@@ -1,0 +1,790 @@
+==========================================================================================
+   PLANIFICACIÓN DE PORTAFOLIO PERSONAL (LANDING PAGE)
+   React + TypeScript + Vite  ·  Publicado en GitHub Pages
+   Fecha: 11 de diciembre de 2026
+==========================================================================================
+
+Consejo para leer este archivo en el Bloc de notas: activa "Ver > Ajuste de línea" para que
+los párrafos largos no se salgan de la pantalla.
+
+
+------------------------------------------------------------------------------------------
+ CÓMO USAR ESTE DOCUMENTO
+------------------------------------------------------------------------------------------
+
+Este documento NO tiene código. Es un mapa de decisiones. Cada vez que veas:
+
+   [DECISIÓN]  -> es algo que TÚ eliges. Te doy las opciones, para qué sirve cada una,
+                  y una recomendación (marcada con >>). Escribe tu elección en la línea
+                  "Mi elección: ____".
+
+   [CONCEPTO]  -> una explicación de un término técnico, en palabras simples.
+
+   [TAREA]     -> algo concreto que hay que hacer en ese paso.
+
+El orden de las fases importa: primero se decide QUÉ vas a mostrar (contenido), después
+CÓMO se va a ver (diseño), y recién después CÓMO se construye (código). Mucha gente que
+recién aprende hace al revés, empieza a programar sin saber qué quiere, y termina
+rehaciendo todo varias veces.
+
+Índice:
+   FASE 0 - Entender las piezas (qué es cada herramienta y para qué sirve)
+   FASE 1 - Preparar tu computador (requisitos)
+   FASE 2 - Contenido: qué va a decir tu portafolio
+   FASE 3 - Diseño visual
+   FASE 4 - Arquitectura del código (cómo se organiza el proyecto)
+   FASE 5 - Lógica e interactividad
+   FASE 6 - Calidad: accesibilidad, rendimiento, SEO, orden del código
+   FASE 7 - Git, GitHub y publicación en GitHub Pages
+   FASE 8 - Hoja de ruta (orden de trabajo sugerido)
+   FASE 9 - Resumen de todas tus decisiones
+   ANEXO  - Glosario
+
+
+==========================================================================================
+ FASE 0 - ENTENDER LAS PIEZAS
+==========================================================================================
+
+Antes de decidir nada, conviene saber qué papel cumple cada herramienta. Piensa en
+construir una casa:
+
+[CONCEPTO] HTML, CSS y JavaScript
+   Son los tres lenguajes que entiende un navegador (Chrome, Edge, Firefox).
+   - HTML  = los ladrillos y la estructura (títulos, párrafos, botones, imágenes).
+   - CSS   = la pintura y la decoración (colores, tamaños, posiciones, fuentes).
+   - JavaScript = la electricidad (lo que reacciona cuando haces clic, animaciones, etc).
+   Todo lo demás de esta lista son herramientas para escribir estos tres de forma más
+   cómoda y ordenada. Al final, el navegador solo recibe HTML, CSS y JavaScript.
+
+[CONCEPTO] React
+   Una librería de JavaScript para construir interfaces dividiéndolas en "componentes".
+   Un componente es una pieza reutilizable de la página: por ejemplo, una "TarjetaDeProyecto"
+   que escribes una vez y usas 6 veces con datos distintos.
+   PARA QUÉ: mantener el código ordenado, no repetir cosas, y hacer que la página reaccione
+   a cambios (ej: cambiar entre modo claro/oscuro) sin recargar.
+   Honestamente: un portafolio simple se puede hacer sin React. Lo usas porque quieres
+   APRENDER React y porque te deja el proyecto listo para crecer. Eso está perfecto.
+
+[CONCEPTO] TypeScript
+   Es JavaScript con "tipos". Un tipo es una regla que dice qué forma tienen tus datos.
+   Ejemplo en palabras: "un Proyecto SIEMPRE tiene un título (texto), una descripción
+   (texto), una lista de tecnologías (lista de textos) y opcionalmente un link".
+   PARA QUÉ: el editor te avisa de errores ANTES de abrir la página. Si te olvidas del
+   título en un proyecto, o escribes "titlo" en vez de "titulo", TypeScript lo marca en
+   rojo. Para alguien que está aprendiendo es como tener un profesor revisando al lado.
+   El navegador no entiende TypeScript: se "traduce" a JavaScript automáticamente (eso
+   lo hace Vite).
+
+[CONCEPTO] Vite (se pronuncia "vit", es "rápido" en francés)
+   Es la herramienta de construcción ("build tool"). Hace dos trabajos:
+   1. Servidor de desarrollo: mientras programas, abre tu página en el navegador y la
+      actualiza al instante cada vez que guardas un archivo.
+   2. Build (construcción): cuando terminas, toma todos tus archivos TypeScript/React y
+      los convierte en HTML + CSS + JavaScript optimizados, dentro de una carpeta llamada
+      "dist". ESA carpeta es la que se publica en internet.
+
+[CONCEPTO] Node.js y npm
+   Node.js permite ejecutar JavaScript fuera del navegador, en tu computador. Vite
+   funciona gracias a Node.
+   npm es la "tienda de piezas" de Node: con él instalas librerías (React, Vite, etc).
+   Las piezas instaladas se guardan en una carpeta llamada "node_modules" (pesada, nunca
+   se sube a GitHub). La lista de piezas que usa tu proyecto queda anotada en un archivo
+   llamado "package.json", que es como la receta del proyecto.
+
+[CONCEPTO] Git y GitHub (no son lo mismo)
+   - Git es un programa en TU computador que guarda el historial de cambios de tu código.
+     Cada "commit" es una foto del proyecto en un momento dado, a la que puedes volver.
+   - GitHub es una página web donde subes ese historial para respaldarlo, mostrarlo y
+     colaborar.
+   - GitHub Pages es un servicio GRATIS de GitHub que toma archivos HTML/CSS/JS de un
+     repositorio y los publica como sitio web, con una dirección tipo
+     https://tu-usuario.github.io
+
+[CONCEPTO] Sitio estático
+   GitHub Pages solo sirve archivos "estáticos": no hay servidor ejecutando lógica ni
+   base de datos. Esto tiene consecuencias importantes que verás más adelante (por
+   ejemplo, en el formulario de contacto y en la navegación entre páginas).
+
+
+==========================================================================================
+ FASE 1 - PREPARAR TU COMPUTADOR
+==========================================================================================
+
+Revisé tu computador y encontré lo siguiente:
+   - Node.js: NO está instalado (o no está en el PATH).
+   - Git: NO está instalado (o no está en el PATH).
+   Mencionas que ya hiciste el login: probablemente es tu cuenta de GitHub en el navegador.
+   Eso está bien, pero además necesitas Git instalado en el computador para subir código.
+
+[TAREA] Instalar Node.js versión "LTS"
+   LTS = "Long Term Support", la versión estable recomendada. Descárgala desde la web
+   oficial nodejs.org. Al instalarla viene npm incluido.
+   PARA QUÉ: sin Node no funciona Vite, y sin Vite no hay proyecto.
+
+[TAREA] Instalar Git
+   Desde git-scm.com. En el instalador, las opciones por defecto están bien.
+   Después, configura tu nombre y correo en Git (es lo que aparece como autor de los
+   commits). Ojo: el correo que pongas queda público en GitHub. Si no quieres exponer tu
+   correo personal, GitHub te da uno "noreply" en Settings > Emails.
+
+[TAREA] Instalar un editor de código: Visual Studio Code (VS Code)
+   Extensiones recomendadas: ESLint, Prettier, y "Error Lens" (muestra los errores en la
+   misma línea, muy útil cuando aprendes).
+
+[DECISIÓN] ¿Dónde guardar el proyecto?
+   Tu carpeta actual está dentro de OneDrive (se sincroniza con la nube).
+   Problema: la carpeta node_modules tiene MILES de archivos pequeños. OneDrive intenta
+   sincronizarlos todos, se pone lento y a veces bloquea archivos, causando errores raros.
+   Opciones:
+     a) Dentro de OneDrive (donde estás ahora).
+  >> b) Una carpeta fuera de OneDrive, por ejemplo C:\proyectos\portafolio.
+        Tu respaldo real será GitHub, así que no pierdes nada.
+   Mi elección: ____
+
+
+==========================================================================================
+ FASE 2 - CONTENIDO: QUÉ VA A DECIR TU PORTAFOLIO
+==========================================================================================
+
+Un portafolio es una herramienta de venta: tu "producto" eres tú. Antes de diseñar,
+decide el mensaje.
+
+[DECISIÓN] ¿Cuál es el objetivo principal?
+   a) Conseguir trabajo como desarrollador (junior/trainee).
+   b) Conseguir clientes freelance.
+   c) Mostrar mi aprendizaje / bitácora personal.
+   d) Base para mi futuro SaaS o marca personal.
+   PARA QUÉ: el objetivo define el "llamado a la acción" (CTA). Si buscas trabajo, el
+   botón principal es "Descarga mi CV" o "Contáctame". Si buscas clientes, es "Cotiza tu
+   proyecto".
+   Mi elección: ____
+
+[DECISIÓN] ¿Quién lo va a leer? (audiencia)
+   Reclutadores no técnicos leen rápido (10-30 segundos) y buscan claridad.
+   Desarrolladores técnicos miran tu GitHub y la calidad del código.
+   Clientes buscan resultados y confianza.
+   Mi elección: ____
+
+[DECISIÓN] ¿Idioma?
+  >> a) Solo español (más simple para empezar).
+     b) Solo inglés (más alcance internacional).
+     c) Ambos con un botón para cambiar (más complejo: requiere manejar textos
+        duplicados. Se puede agregar después si separas bien los textos del código,
+        ver Fase 4).
+   Mi elección: ____
+
+[DECISIÓN] ¿Qué secciones tendrá? (una landing page es UNA sola página larga dividida en
+secciones). Marca las que quieras:
+   [ ] Hero (portada): lo primero que se ve. Tu nombre, una frase que diga qué haces,
+       y uno o dos botones de acción. Es la sección MÁS importante.
+   [ ] Sobre mí: quién eres, tu historia breve, foto (opcional).
+   [ ] Habilidades / Tecnologías: lo que sabes usar.
+   [ ] Proyectos: tarjetas con imagen, descripción, tecnologías y enlaces (demo/código).
+       Es la segunda sección más importante: demuestra lo que dices.
+   [ ] Experiencia / Formación: línea de tiempo de cursos, trabajos, estudios.
+   [ ] Testimonios: opiniones de otros (solo si tienes; no inventes).
+   [ ] Contacto: correo, LinkedIn, GitHub, formulario.
+   [ ] Pie de página (footer): redes y créditos.
+   Recomendación para una primera versión: Hero, Sobre mí, Proyectos, Habilidades,
+   Contacto. Lo demás se agrega después.
+
+[TAREA] Escribir los textos ANTES de programar
+   Abre un archivo de texto y escribe: tu frase principal (máx. 1 línea), tu "sobre mí"
+   (máx. 4-5 líneas), y la descripción de 3 proyectos (problema que resuelve, qué usaste,
+   qué aprendiste). Si aún no tienes proyectos, el mismo portafolio cuenta como el primero.
+   PARA QUÉ: el diseño depende del largo de los textos. Diseñar con textos falsos
+   ("lorem ipsum") suele dar sorpresas desagradables después.
+
+[TAREA] Reunir recursos: foto (si usarás), capturas de pantalla de proyectos, tu CV en
+   PDF, enlaces a tus perfiles.
+
+
+==========================================================================================
+ FASE 3 - DISEÑO VISUAL
+==========================================================================================
+
+El diseño tiene dos partes: la ESTRUCTURA (dónde va cada cosa) y el ESTILO (cómo se ve).
+
+--- 3.1 Inspiración ------------------------------------------------------------------
+
+[TAREA] Junta 5 a 10 portafolios que te gusten (busca en Dribbble, Behance, o
+   "developer portfolio" en Google). Para cada uno anota UNA cosa concreta que te gusta
+   ("el titular gigante", "los colores oscuros con un acento verde", "lo limpio").
+   PARA QUÉ: no copias, pero descubres tu gusto. Esto se llama "moodboard".
+
+[DECISIÓN] ¿Qué "personalidad" visual quieres transmitir?
+   a) Minimalista y elegante (mucho espacio en blanco, pocos colores).
+   b) Tecnológico / "hacker" (fondo oscuro, fuente monoespaciada, verde o cian).
+   c) Creativo y colorido (degradados, formas, ilustraciones).
+   d) Corporativo y sobrio (azules, ordenado, confiable).
+   Mi elección: ____
+
+--- 3.2 Estructura (wireframe) ------------------------------------------------------
+
+[CONCEPTO] Wireframe
+   Un boceto en blanco y negro, con cajas y líneas, que muestra dónde va cada elemento
+   sin preocuparse de colores. Se puede hacer en papel, o en Figma (gratis, en el
+   navegador).
+
+[DECISIÓN] ¿Diseñar primero para celular o para computador?
+  >> a) Mobile-first (primero celular): se diseña la versión angosta y luego se
+        "agranda". Es más fácil ir de simple a complejo, y muchos reclutadores abren
+        links desde el celular.
+     b) Desktop-first (primero computador).
+   Mi elección: ____
+
+[TAREA] Dibuja el wireframe de cada sección, en versión celular y computador.
+
+--- 3.3 Estilo: el "sistema de diseño" mínimo ----------------------------------------
+
+[CONCEPTO] Sistema de diseño
+   Un conjunto pequeño de reglas que se repiten en toda la página: los mismos colores,
+   las mismas fuentes, los mismos espaciados. PARA QUÉ: es lo que hace que algo se vea
+   "profesional" en vez de "armado a mano". La regla de oro es: POCAS opciones, usadas
+   con consistencia.
+
+[DECISIÓN] Paleta de colores (define 5 a 6 colores como máximo):
+   - Fondo:            ____
+   - Superficie (tarjetas, un poco distinta al fondo): ____
+   - Texto principal:  ____
+   - Texto secundario (más suave): ____
+   - Color de acento (botones, enlaces, detalles; UNO solo): ____
+   - Borde / líneas:   ____
+   Herramientas útiles: coolors.co, realtimecolors.com (te muestra la paleta aplicada a
+   una página de ejemplo).
+   IMPORTANTE: revisa el CONTRASTE entre texto y fondo (webaim.org/resources/
+   contrastchecker). Si el contraste es bajo, personas con problemas de visión no pueden
+   leer, y además se ve menos profesional.
+
+[DECISIÓN] ¿Modo oscuro?
+     a) Solo claro.
+     b) Solo oscuro.
+  >> c) Ambos, con botón para cambiar y respetando la preferencia del sistema operativo
+        del visitante. Es un buen ejercicio de lógica en React (ver Fase 5).
+        Si eliges esto, necesitas DOS paletas (una por modo).
+   Mi elección: ____
+
+[DECISIÓN] Tipografía (máximo 2 fuentes):
+   - Una para títulos (puede tener personalidad).
+   - Una para textos (debe ser muy legible).
+   Fuente gratuita: Google Fonts. Ejemplos legibles: Inter, Manrope, DM Sans, Outfit;
+   para un toque técnico: JetBrains Mono o Space Grotesk.
+   Mi elección: títulos ____  /  texto ____
+
+[DECISIÓN] Escala de tamaños de texto (ej: 14, 16, 20, 28, 40, 64 px). Usar una escala
+   fija evita tener 15 tamaños distintos sin lógica.
+   Mi elección: ____
+
+[DECISIÓN] Escala de espaciado (ej: múltiplos de 4 u 8 px: 4, 8, 16, 24, 32, 48, 64...).
+   PARA QUÉ: márgenes y separaciones coherentes en toda la página.
+   Mi elección: ____
+
+[DECISIÓN] Bordes redondeados: rectos / un poco redondeados / muy redondeados.
+   Mi elección: ____
+
+[DECISIÓN] Íconos: elige UNA familia para que todos se vean iguales (ej: Lucide,
+   Phosphor, o Simple Icons para logos de tecnologías).
+   Mi elección: ____
+
+--- 3.4 Movimiento -----------------------------------------------------------------
+
+[DECISIÓN] ¿Cuánta animación?
+     a) Ninguna.
+  >> b) Sutil: aparición suave de secciones al hacer scroll, cambios de color al pasar
+        el mouse sobre botones.
+     c) Mucha: animaciones complejas, partículas, 3D. (Llama la atención, pero puede
+        hacer la página lenta y distraer del contenido.)
+   Regla importante: respetar la opción "reducir movimiento" del sistema operativo, que
+   usan personas con mareos o sensibilidad visual.
+   Mi elección: ____
+
+
+==========================================================================================
+ FASE 4 - ARQUITECTURA DEL CÓDIGO
+==========================================================================================
+
+"Arquitectura" suena grande, pero aquí significa: cómo se organizan los archivos y cómo
+se comunican las piezas entre sí. Una buena arquitectura hace que, en 6 meses, sepas
+dónde cambiar algo sin romper lo demás.
+
+--- 4.1 Crear el proyecto ------------------------------------------------------------
+
+[TAREA] Crear el proyecto con Vite usando la plantilla "react-ts" (React + TypeScript).
+   Vite crea automáticamente una estructura base con estos archivos clave:
+   - index.html        -> la única página HTML. React "se monta" dentro de ella.
+   - package.json      -> la receta: qué librerías usa y qué comandos existen.
+   - vite.config.ts    -> configuración de Vite (aquí irá un ajuste para GitHub Pages).
+   - tsconfig.json     -> configuración de TypeScript (qué tan estricto es).
+   - src/              -> "source", tu código fuente. Aquí trabajarás el 95% del tiempo.
+   - public/           -> archivos que se copian tal cual (favicon, CV en PDF).
+   Comandos que usarás: uno para el servidor de desarrollo ("dev"), uno para construir
+   la versión final ("build") y uno para previsualizar esa versión ("preview").
+
+[DECISIÓN] Gestor de paquetes
+  >> a) npm (viene con Node, es el más usado en tutoriales; ideal para aprender).
+     b) pnpm (más rápido y ahorra espacio, pero hay que instalarlo aparte).
+   Mi elección: ____
+
+--- 4.2 Estructura de carpetas -------------------------------------------------------
+
+[DECISIÓN] ¿Cómo organizar src/? Propuesta (puedes cambiarla):
+
+   src/
+     components/   -> piezas reutilizables y genéricas: Boton, Tarjeta, Icono,
+                      BotonTema. No saben nada de "tu" contenido específico.
+     sections/     -> las secciones de la landing: Hero, SobreMi, Proyectos,
+                      Habilidades, Contacto. Cada una usa varios components.
+     layout/       -> lo que envuelve a todo: Navbar (barra de navegación) y Footer.
+     data/         -> TU CONTENIDO: lista de proyectos, habilidades, enlaces sociales.
+     types/        -> las "formas" de los datos en TypeScript (qué es un Proyecto, etc).
+     hooks/        -> lógica reutilizable de React (ej: "usarTema", "usarSeccionActiva").
+     styles/       -> estilos globales y variables (colores, fuentes, espacios).
+     assets/       -> imágenes que se importan desde el código.
+     App.tsx       -> el componente principal que ordena las secciones.
+     main.tsx      -> el punto de entrada: conecta React con index.html.
+
+   PARA QUÉ esta separación:
+   - Si quieres cambiar un TEXTO o agregar un proyecto, vas SOLO a data/. No tocas
+     componentes. Esto se llama "separar el contenido de la presentación".
+   - Si quieres cambiar cómo se ve un botón, vas SOLO a components/Boton.
+   - Si mañana quieres el sitio en inglés, solo duplicas lo que hay en data/.
+   Mi elección: usar esta estructura / modificarla así: ____
+
+[DECISIÓN] ¿Nombres de archivos y código en español o en inglés?
+     a) Español (Proyectos, SobreMi): más fácil de entender ahora.
+  >> b) Inglés (Projects, About): es el estándar de la industria y lo que verás en toda
+        la documentación y en otros repositorios. Los TEXTOS visibles pueden seguir en
+        español; solo el código va en inglés.
+   Lo importante es NO mezclar. Mi elección: ____
+
+--- 4.3 Componentes y "props" --------------------------------------------------------
+
+[CONCEPTO] Props
+   Son los datos que un componente recibe desde afuera, como los argumentos de una
+   función. Ejemplo en palabras: el componente TarjetaDeProyecto recibe como props el
+   título, la descripción y la imagen. El mismo componente, con props distintas, dibuja
+   tarjetas distintas.
+   Con TypeScript defines exactamente qué props acepta cada componente, y el editor te
+   avisa si le falta alguna.
+
+[CONCEPTO] Flujo de datos de arriba hacia abajo
+   En React los datos bajan: App -> Sección -> Componente. Ejemplo: App le pasa la lista
+   de proyectos a la sección Proyectos, que crea una Tarjeta por cada proyecto.
+   PARA QUÉ: siempre sabes de dónde viene un dato. Es más fácil encontrar errores.
+
+[TAREA] Antes de programar, haz una lista de componentes a partir de tu wireframe:
+   mira cada sección y marca con un círculo las cosas que se repiten. Esas son
+   componentes candidatos (botones, tarjetas, etiquetas de tecnología, íconos sociales).
+
+--- 4.4 Tipos de datos (TypeScript) -------------------------------------------------
+
+[TAREA] Define, en palabras primero, la forma de cada dato. Ejemplo:
+   PROYECTO:
+     - id (texto único, obligatorio)
+     - título (texto, obligatorio)
+     - descripción (texto, obligatorio)
+     - imagen (ruta a imagen, obligatorio)
+     - tecnologías (lista de textos, obligatorio)
+     - link a demo (texto, OPCIONAL: puede que no tenga demo)
+     - link al código (texto, OPCIONAL)
+     - destacado (sí/no, opcional: para mostrarlo primero)
+   HABILIDAD:
+     - nombre, ícono, categoría (frontend / backend / herramientas)
+   ENLACE SOCIAL:
+     - nombre, url, ícono
+   PARA QUÉ: cuando lo traduzcas a TypeScript, cada proyecto que agregues será revisado
+   automáticamente. Si te olvidas de la imagen, te avisa.
+
+[DECISIÓN] Nivel de exigencia de TypeScript
+  >> a) Modo estricto ("strict", viene activado por defecto en la plantilla de Vite).
+        Al principio marca más errores, pero te enseña buenas prácticas.
+     b) Menos estricto. No recomendado: pierdes justamente lo que TypeScript te da.
+   Mi elección: ____
+
+--- 4.5 Estilos (CSS): una de las decisiones más importantes -------------------------
+
+[DECISIÓN] ¿Cómo vas a escribir el CSS?
+   a) CSS normal (un archivo global).
+      + Lo más simple, aprendes CSS "de verdad".
+      - En proyectos que crecen, los nombres de clases chocan entre sí.
+  >> b) CSS Modules (viene listo en Vite, no hay que instalar nada).
+      Cada componente tiene su propio archivo de estilos, y Vite se asegura de que los
+      nombres no choquen con los de otros componentes.
+      + Aprendes CSS real, ordenado por componente, sin conflictos.
+      - Un poco más de archivos.
+   c) Tailwind CSS.
+      Escribes estilos con clases cortas directamente en el HTML/JSX ("p-4 text-lg").
+      + Muy rápido una vez que lo dominas, muy usado en la industria.
+      - Si aún no sabes bien CSS, aprendes Tailwind en vez de CSS, y el código se ve
+        cargado de clases. Mejor aprenderlo después de dominar lo básico.
+   d) Librería de componentes ya hechos (Material UI, Chakra, etc).
+      + Rápido.
+      - Tu portafolio se parece al de todos, y aprendes menos.
+   Mi elección: ____
+
+[DECISIÓN] Variables de diseño
+  >> Guardar los colores, fuentes y espaciados de la Fase 3 como "variables CSS"
+     (custom properties) en un archivo global. PARA QUÉ: si cambias el color de acento,
+     lo cambias en UN lugar y se actualiza en toda la página. Además, el modo oscuro se
+     vuelve muy fácil: solo cambian los valores de esas variables.
+   Mi elección: ____
+
+--- 4.6 Navegación ------------------------------------------------------------------
+
+[DECISIÓN] ¿Una sola página o varias?
+  >> a) Una sola página con secciones, y el menú hace scroll hasta cada sección (usando
+        "anclas", enlaces tipo #proyectos). No necesita librerías extra y funciona
+        perfecto en GitHub Pages.
+     b) Varias páginas (ej: /proyectos/mi-app con detalle de cada proyecto) usando
+        React Router. Más complejo, y GitHub Pages tiene un problema conocido: si alguien
+        recarga una página interna, GitHub muestra un error 404, porque no sabe que React
+        maneja esas rutas. Se soluciona usando "HashRouter" (las URLs llevan un #) o con
+        un truco de archivo 404. Mejor dejarlo para una versión 2.
+   Mi elección: ____
+
+--- 4.7 Librerías adicionales --------------------------------------------------------
+
+Regla general: cada librería que agregas es código que no controlas, que pesa, y que
+hay que mantener actualizado. Agrega solo lo que realmente necesitas.
+
+[DECISIÓN] Íconos: una librería de íconos para React (ej: lucide-react, react-icons).
+   Mi elección: ____
+[DECISIÓN] Animaciones: CSS puro (>> recomendado para empezar) o Framer Motion / Motion
+   (más poderoso, pero agrega peso y otra cosa que aprender).
+   Mi elección: ____
+[DECISIÓN] Formulario de contacto: ver Fase 5.
+
+--- 4.8 Imágenes ---------------------------------------------------------------------
+
+[DECISIÓN] ¿Dónde van las imágenes?
+  >> a) En src/assets e importadas desde el código: Vite las optimiza y avisa si una
+        ruta está mal escrita.
+     b) En public/: se copian tal cual. Útil para el favicon y el CV en PDF.
+[TAREA] Comprimir imágenes antes de usarlas (squoosh.app) y usar formato WebP.
+   PARA QUÉ: las imágenes pesadas son la causa número 1 de páginas lentas.
+
+
+==========================================================================================
+ FASE 5 - LÓGICA E INTERACTIVIDAD
+==========================================================================================
+
+Aquí está la "inteligencia" de la página. Para un portafolio es poca, y eso es bueno:
+cada función es un ejercicio de aprendizaje concreto. Ordenadas de más fácil a más
+difícil.
+
+[CONCEPTO] Estado (state)
+   Un dato que puede cambiar mientras la página está abierta, y que al cambiar hace que
+   React vuelva a dibujar la parte afectada. Ejemplo: "¿el menú móvil está abierto o
+   cerrado?". En React se maneja con algo llamado useState.
+
+[CONCEPTO] Hook
+   Funciones especiales de React cuyo nombre empieza con "use" (useState, useEffect...).
+   Puedes crear los tuyos para reutilizar lógica (ej: "useTheme" para el modo oscuro).
+
+5.1 Menú de navegación
+   [DECISIÓN] ¿Barra fija arriba ("sticky") que se queda visible al hacer scroll?
+              Mi elección: ____
+   [DECISIÓN] En celular: ¿menú "hamburguesa" (ícono de 3 líneas que abre el menú)?
+              Requiere un estado abierto/cerrado. Mi elección: ____
+   Lógica a considerar: cerrar el menú al hacer clic en un enlace; cerrarlo con la tecla
+   Escape (accesibilidad).
+
+5.2 Scroll suave entre secciones
+   Se logra con CSS, sin JavaScript. Considerar que la barra fija no tape el título de la
+   sección a la que llegas (hay una propiedad CSS para dejar ese margen).
+
+5.3 Resaltar la sección actual en el menú
+   Mientras bajas, el enlace de la sección visible se marca en el menú.
+   Se hace con una herramienta del navegador llamada IntersectionObserver, que avisa
+   cuándo un elemento entra o sale de la pantalla.
+   [DECISIÓN] ¿Incluirlo? (bonito pero opcional) Mi elección: ____
+
+5.4 Modo claro / oscuro (si lo elegiste en la Fase 3)
+   Lógica en palabras:
+   1. Al abrir la página: ¿el visitante ya eligió un tema antes? (se guarda en el
+      navegador con "localStorage", una pequeña memoria del navegador). Si sí, usarlo.
+   2. Si no: usar la preferencia de su sistema operativo.
+   3. Al apretar el botón: cambiar el tema y guardarlo.
+   Detalle fino: evitar el "parpadeo" (que la página cargue en claro y salte a oscuro).
+
+5.5 Proyectos
+   [DECISIÓN] ¿Filtro por tecnología? (botones "Todos / React / TypeScript...").
+              Buen ejercicio para aprender a filtrar listas y manejar estado.
+              Solo vale la pena con 5 o más proyectos. Mi elección: ____
+   [DECISIÓN] ¿Proyectos "destacados" primero? Mi elección: ____
+
+5.6 Animaciones de aparición al hacer scroll (si las elegiste)
+   Usa también IntersectionObserver: cuando una sección aparece, se le agrega una clase
+   CSS que la anima. Respetar "reducir movimiento".
+
+5.7 Contacto
+   Recuerda: GitHub Pages no tiene servidor, así que un formulario NO puede enviar
+   correos por sí solo.
+   [DECISIÓN] Opciones:
+     a) Solo un enlace "mailto" (abre el programa de correo del visitante) + botón de
+        copiar correo. Lo más simple, cero dependencias.
+  >> b) Formulario conectado a un servicio externo gratuito (Formspree, Web3Forms,
+        EmailJS). El servicio recibe el formulario y te lo reenvía a tu correo.
+        Buen ejercicio: validar campos, mostrar "enviando...", "enviado" o "error".
+     c) Solo enlaces a LinkedIn / GitHub.
+   Mi elección: ____
+   Seguridad: si un servicio te da una "clave", averigua si es pública (pensada para ir
+   en el navegador) o secreta. Todo lo que está en tu código de frontend es VISIBLE
+   para cualquiera. Nunca pongas claves secretas ni contraseñas en el repositorio.
+
+5.8 Botón "Descargar CV"
+   El PDF va en public/. Lógica casi nula, pero muy útil para reclutadores.
+
+
+==========================================================================================
+ FASE 6 - CALIDAD
+==========================================================================================
+
+6.1 Orden del código
+   [CONCEPTO] ESLint: revisa tu código y avisa de malas prácticas o errores posibles.
+              Viene configurado en la plantilla de Vite.
+   [CONCEPTO] Prettier: formatea el código automáticamente (espacios, comillas, saltos
+              de línea) para que siempre se vea igual.
+   [DECISIÓN] ¿Formatear automáticamente al guardar en VS Code? >> Sí. Mi elección: ____
+
+6.2 Accesibilidad (que todas las personas puedan usar tu página)
+   - Usar etiquetas HTML con significado (header, nav, main, section, footer) en vez de
+     solo "div". Los lectores de pantalla las usan para orientarse.
+   - Todas las imágenes con texto alternativo (descripción).
+   - Que se pueda navegar solo con teclado (tecla Tab), viendo dónde está el foco.
+   - Contraste suficiente (Fase 3).
+   - Botones con íconos sin texto deben tener una etiqueta invisible que diga qué hacen.
+   PARA QUÉ: es lo correcto, y un reclutador técnico SÍ se fija en esto.
+
+6.3 Rendimiento
+   - Imágenes comprimidas y con tamaño definido.
+   - Pocas librerías.
+   - Pocas fuentes (cada fuente es una descarga).
+   [TAREA] Medir con Lighthouse (viene dentro de Chrome: F12 > pestaña Lighthouse).
+           Meta: 90+ en todas las categorías.
+
+6.4 SEO y vista previa al compartir
+   [CONCEPTO] SEO: que Google entienda tu página.
+   [CONCEPTO] Open Graph: los datos que se muestran cuando compartes el link en LinkedIn,
+              WhatsApp, etc. (título, descripción e imagen de vista previa).
+   [TAREA] Definir: título de la pestaña, descripción, imagen de vista previa (1200x630),
+           favicon (el íconito de la pestaña).
+
+6.5 Pruebas
+   Para un portafolio no es necesario escribir pruebas automáticas al inicio.
+   [TAREA] Sí hacer pruebas manuales antes de publicar: celular real, distintos tamaños
+   de ventana, Chrome y otro navegador, modo claro y oscuro, navegación con teclado.
+   [DECISIÓN] ¿Aprender pruebas automáticas (Vitest) más adelante? Mi elección: ____
+
+
+==========================================================================================
+ FASE 7 - GIT, GITHUB Y PUBLICACIÓN EN GITHUB PAGES
+==========================================================================================
+
+7.1 Nombre del repositorio (decisión con consecuencias técnicas)
+
+[DECISIÓN] ¿Cómo se llamará el repositorio?
+  >> a) tu-usuario.github.io (exactamente así, con tu usuario).
+        El sitio queda en https://tu-usuario.github.io  (la dirección más limpia).
+        Solo puedes tener UNO de estos por cuenta.
+     b) Cualquier otro nombre, ej: "portafolio".
+        El sitio queda en https://tu-usuario.github.io/portafolio/
+        IMPORTANTE: en este caso hay que decirle a Vite que el sitio vive en una
+        "subcarpeta", con una opción llamada "base" en vite.config.ts. Si se te olvida,
+        la página se publica EN BLANCO (no encuentra sus archivos). Es el error más
+        común de todos con Vite + GitHub Pages.
+   Mi elección: ____
+
+[DECISIÓN] ¿Dominio propio? (ej: tunombre.dev, cuesta dinero al año)
+   Opcional; se puede agregar después sin rehacer nada. Mi elección: ____
+
+7.2 Flujo de trabajo con Git
+   [CONCEPTO] Repositorio: la carpeta del proyecto con su historial.
+   [CONCEPTO] Commit: una foto guardada de tus cambios, con un mensaje que explica qué
+              hiciste. Haz commits pequeños y frecuentes ("agrega sección Hero").
+   [CONCEPTO] Push: subir tus commits a GitHub.
+   [CONCEPTO] Rama (branch): una copia paralela para trabajar sin romper la versión
+              principal ("main").
+   [CONCEPTO] .gitignore: lista de cosas que Git debe ignorar. node_modules y dist NO
+              se suben (la plantilla de Vite ya lo trae configurado).
+
+   [DECISIÓN] ¿Cómo trabajar con ramas?
+     >> a) Al principio, todo en "main", con commits pequeños. Simple.
+        b) Una rama por funcionalidad (ej: "feature/modo-oscuro") y luego unirla a main.
+           Es como se trabaja en empresas: buena práctica para aprender después.
+      Mi elección: ____
+
+   [DECISIÓN] ¿Usar Git por terminal o con interfaz gráfica?
+      La interfaz de VS Code o GitHub Desktop es más amigable al comienzo. La terminal es
+      lo que piden en trabajos; conviene aprenderla de a poco. Mi elección: ____
+
+7.3 Cómo se publica (deploy)
+
+[CONCEPTO] Deploy: llevar tu sitio a internet. Recuerda: lo que se publica NO es tu
+   código fuente, sino la carpeta "dist" que genera el build.
+
+[DECISIÓN] Método de publicación:
+  >> a) GitHub Actions (automático).
+        Un archivo de configuración en tu repositorio le dice a GitHub: "cada vez que
+        suba cambios a main, instala todo, haz el build y publica la carpeta dist".
+        Tú solo haces push y en 1-2 minutos el sitio se actualiza.
+        Se activa en GitHub: Settings > Pages > Source: "GitHub Actions".
+        La documentación oficial de Vite tiene una guía de "Deploying a Static Site" con
+        este caso exacto.
+        + Es el método moderno, no ensucia el repositorio, y aprendes CI/CD (ver
+          glosario), algo muy valorado.
+     b) Paquete "gh-pages" (manual).
+        Ejecutas un comando desde tu computador que construye y sube dist a una rama
+        especial llamada gh-pages.
+        + Más fácil de entender la primera vez.
+        - Depende de que te acuerdes de ejecutarlo; es más fácil que el sitio quede
+          desactualizado.
+   Mi elección: ____
+
+[TAREA] Publicar MUY temprano
+   Recomendación fuerte: publica la página cuando aún diga solo "Hola, soy ____".
+   PARA QUÉ: los problemas de publicación (página en blanco, rutas rotas) son mucho más
+   fáciles de resolver cuando el proyecto es pequeño. Después cada cambio se publica
+   solo y ves el progreso real en internet.
+
+[TAREA] Escribir un README (la portada del repositorio en GitHub): qué es, tecnologías,
+   cómo correrlo localmente, captura de pantalla. Los reclutadores técnicos lo leen.
+
+
+==========================================================================================
+ FASE 8 - HOJA DE RUTA (ORDEN DE TRABAJO SUGERIDO)
+==========================================================================================
+
+Cada hito termina con algo funcionando y un commit. No avances al siguiente hasta que el
+anterior funcione.
+
+   HITO 1 - Preparación
+      [ ] Node LTS, Git y VS Code instalados.
+      [ ] Decisiones de la Fase 1 y 2 tomadas. Textos escritos.
+
+   HITO 2 - Diseño en papel
+      [ ] Moodboard.
+      [ ] Wireframe celular + computador.
+      [ ] Paleta, fuentes, escalas de tamaño y espaciado definidas.
+
+   HITO 3 - Proyecto vacío publicado  (el más importante para evitar sorpresas)
+      [ ] Crear proyecto Vite react-ts y verlo funcionar en tu computador.
+      [ ] Limpiar el contenido de ejemplo de la plantilla.
+      [ ] Crear repositorio en GitHub y subir el código.
+      [ ] Configurar "base" (si corresponde) y GitHub Actions.
+      [ ] Ver "Hola, soy ____" publicado en internet.
+
+   HITO 4 - Cimientos
+      [ ] Crear la estructura de carpetas.
+      [ ] Variables de diseño (colores, fuentes, espaciado) y estilos globales.
+      [ ] Definir los tipos de TypeScript y llenar data/ con tu contenido.
+
+   HITO 5 - Estructura
+      [ ] Layout: Navbar y Footer.
+      [ ] Todas las secciones como bloques simples, solo con texto, sin estilo fino.
+      [ ] Navegación con anclas funcionando.
+
+   HITO 6 - Componentes y estilo (una sección a la vez, de arriba hacia abajo)
+      [ ] Hero.  [ ] Sobre mí.  [ ] Proyectos.  [ ] Habilidades.  [ ] Contacto.
+      Revisar cada una en celular y computador antes de seguir.
+
+   HITO 7 - Interactividad
+      [ ] Menú móvil.  [ ] Modo oscuro.  [ ] Sección activa.  [ ] Formulario.
+      [ ] Animaciones sutiles.
+
+   HITO 8 - Pulido
+      [ ] Accesibilidad.  [ ] Lighthouse 90+.  [ ] SEO y vista previa al compartir.
+      [ ] Pruebas manuales.  [ ] README.
+
+   HITO 9 - Lanzamiento
+      [ ] Pedir a 2-3 personas que lo revisen y te digan qué no entendieron.
+      [ ] Compartir el link en LinkedIn y en tu CV.
+
+   VERSIÓN 2 (ideas para después)
+      Página de detalle por proyecto, sitio bilingüe, blog, dominio propio, pruebas
+      automáticas, Tailwind, más animaciones.
+
+
+==========================================================================================
+ FASE 9 - RESUMEN DE DECISIONES (rellena a medida que avanzas)
+==========================================================================================
+
+   PREPARACIÓN
+   - Ubicación del proyecto ...................... ____
+   CONTENIDO
+   - Objetivo principal .......................... ____
+   - Audiencia ................................... ____
+   - Idioma ...................................... ____
+   - Secciones ................................... ____
+   DISEÑO
+   - Personalidad visual ......................... ____
+   - Mobile-first / Desktop-first ................ ____
+   - Paleta (fondo/superficie/texto/acento) ...... ____
+   - Modo oscuro ................................. ____
+   - Fuentes (títulos / texto) ................... ____
+   - Escalas de tamaño y espaciado ............... ____
+   - Bordes ...................................... ____
+   - Familia de íconos ........................... ____
+   - Nivel de animación .......................... ____
+   CÓDIGO
+   - Gestor de paquetes .......................... ____
+   - Estructura de carpetas ...................... ____
+   - Idioma del código ........................... ____
+   - TypeScript estricto ......................... ____
+   - Método de estilos (CSS / Modules / Tailwind)  ____
+   - Navegación (una página / varias) ............ ____
+   - Librería de animaciones ..................... ____
+   LÓGICA
+   - Menú fijo / hamburguesa ..................... ____
+   - Sección activa en el menú ................... ____
+   - Filtro de proyectos ......................... ____
+   - Método de contacto .......................... ____
+   PUBLICACIÓN
+   - Nombre del repositorio ...................... ____
+   - Dominio propio .............................. ____
+   - Estrategia de ramas ......................... ____
+   - Método de deploy ............................ ____
+
+
+==========================================================================================
+ ANEXO - GLOSARIO
+==========================================================================================
+
+   Ancla (anchor) ... Enlace que lleva a una parte de la misma página (ej: #contacto).
+   Build ............ Proceso que convierte tu código en archivos listos para internet.
+   CI/CD ............ "Integración y despliegue continuos": automatizar que cada cambio
+                      se revise, construya y publique solo (eso hace GitHub Actions).
+   Commit ........... Foto guardada del estado de tu código, con un mensaje.
+   Componente ....... Pieza reutilizable de interfaz en React.
+   CTA .............. "Call To Action", el botón que invita a hacer algo (ej: Contáctame).
+   Deploy ........... Publicar el sitio en internet.
+   Dependencia ...... Librería externa que tu proyecto necesita (se instala con npm).
+   dist ............. Carpeta con el resultado del build; es lo que se publica.
+   Favicon .......... Ícono pequeño que aparece en la pestaña del navegador.
+   Frontend ......... La parte de una aplicación que ve y usa la persona (tu portafolio
+                      es 100% frontend).
+   Backend .......... La parte que corre en un servidor (bases de datos, envío de
+                      correos). Tu portafolio no tiene; por eso se usan servicios externos.
+   Hook ............. Función especial de React que empieza con "use".
+   JSX / TSX ........ Sintaxis que permite escribir algo parecido a HTML dentro de
+                      JavaScript/TypeScript. Los archivos de React con TypeScript
+                      terminan en .tsx.
+   Landing page ..... Página única, larga, enfocada en un objetivo.
+   localStorage ..... Pequeña memoria del navegador para guardar datos (ej: el tema).
+   Mobile-first ..... Diseñar primero para celular y luego adaptar a pantallas grandes.
+   node_modules ..... Carpeta con las librerías instaladas. Nunca se sube a GitHub.
+   package.json ..... Archivo "receta" del proyecto: dependencias y comandos.
+   Props ............ Datos que un componente recibe desde su componente padre.
+   Push ............. Subir commits a GitHub.
+   Repositorio ...... Proyecto con historial de Git.
+   Responsive ....... Que la página se adapta a cualquier tamaño de pantalla.
+   SPA .............. "Single Page Application": una aplicación que funciona en una sola
+                      página HTML y React cambia el contenido sin recargar.
+   State (estado) ... Dato que cambia mientras la página está abierta y redibuja la vista.
+   Sitio estático ... Sitio hecho solo de archivos, sin servidor con lógica propia.
+   Tipo (type) ...... En TypeScript, regla que describe la forma de un dato.
+   Wireframe ........ Boceto simple de la estructura de una página.
+
+==========================================================================================
+ Fin del documento. Siguiente paso: completar las decisiones de las Fases 1, 2 y 3.
+==========================================================================================

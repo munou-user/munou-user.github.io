@@ -1,0 +1,21 @@
+.groups {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.heading {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.list li {
+  font-size: var(--text-sm);
+  padding: 0.35rem 1rem;
+}

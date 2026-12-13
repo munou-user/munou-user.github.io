@@ -1,0 +1,38 @@
+.body {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-3);
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.aside h3 {
+  font-size: var(--text-xl);
+}
+.aside p {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.aside a {
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .body {
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-7);
+  }
+}

@@ -1,0 +1,26 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.social {
+  display: flex;
+  gap: var(--space-3);
+}
+.social a {
+  display: block;
+  color: var(--text-muted);
+  transition: color var(--ease);
+}
+.social a:hover {
+  color: var(--accent);
+}
