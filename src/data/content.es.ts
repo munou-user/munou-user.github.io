@@ -94,7 +94,7 @@ export const es: Content = {
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     mainNav: 'Principal',
-    switchLang: 'Cambiar idioma a inglés',
+    switchLang: 'Cambiar idioma a inglés (EN)',
     switchLangShort: 'EN',
     footerRights: 'Todos los derechos reservados',
     cvDisclaimer: 'CV con datos de contacto personales disponibles a solicitud.',

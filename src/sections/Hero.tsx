@@ -16,7 +16,9 @@ export function Hero() {
           <AnimatedName />
         </h1>
         <p className={styles.role}>{profile.role}</p>
-        <p className={styles.motto}>{profile.motto}</p>
+        <p className={styles.motto} lang="la">
+          {profile.motto}
+        </p>
         <p className={styles.mottoTranslation}>“{profile.mottoTranslation}”</p>
         <div className={styles.actions}>
           <Button href={cvUrl} download>

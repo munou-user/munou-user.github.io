@@ -93,7 +93,7 @@ export const en: Content = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     mainNav: 'Main',
-    switchLang: 'Switch language to Spanish',
+    switchLang: 'Switch language to Spanish (ES)',
     switchLangShort: 'ES',
     footerRights: 'All rights reserved',
     cvDisclaimer: 'CV with personal contact details available upon request.',
