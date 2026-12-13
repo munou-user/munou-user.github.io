@@ -1,3 +1,4 @@
+import { useLanguage } from './i18n/languageState'
 import { Footer } from './layout/Footer'
 import { Navbar } from './layout/Navbar'
 import { About } from './sections/About'
@@ -7,10 +8,11 @@ import { Projects } from './sections/Projects'
 import { Skills } from './sections/Skills'
 
 export default function App() {
+  const { t } = useLanguage()
   return (
     <>
       <a className="skip-link" href="#contenido">
-        Saltar al contenido
+        {t.ui.skipLink}
       </a>
       <Navbar />
       <main id="contenido">

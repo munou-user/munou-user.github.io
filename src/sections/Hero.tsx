@@ -1,21 +1,32 @@
 import portrait from '../assets/portrait.webp'
+import { AnimatedName } from '../components/AnimatedName'
 import { Button } from '../components/Button'
-import { profile } from '../data/profile'
+import { Icon } from '../components/Icon'
+import { cvUrl } from '../data/site'
+import { useLanguage } from '../i18n/languageState'
 import styles from './Hero.module.css'
 
 export function Hero() {
+  const { t } = useLanguage()
+  const { profile, ui } = t
   return (
-    <section id="inicio" className={styles.hero} aria-label="Presentación">
+    <section id="inicio" className={styles.hero} aria-label={ui.heroAria}>
       <div className={styles.text}>
-        <h1 className={styles.name}>{profile.name}</h1>
+        <h1 className={styles.name}>
+          <AnimatedName />
+        </h1>
         <p className={styles.role}>{profile.role}</p>
-        <p className={styles.tagline}>{profile.tagline}</p>
+        <p className={styles.motto}>{profile.motto}</p>
+        <p className={styles.mottoTranslation}>“{profile.mottoTranslation}”</p>
         <div className={styles.actions}>
-          <Button href="#proyectos">Ver proyectos</Button>
+          <Button href={cvUrl} download>
+            <Icon name="download" size={18} /> {ui.downloadCv}
+          </Button>
           <Button href="#contacto" variant="ghost">
-            Contáctame
+            {ui.contactMe}
           </Button>
         </div>
+        <p className={styles.disclaimer}>{ui.cvDisclaimer}</p>
       </div>
       <img
         className={styles.portrait}

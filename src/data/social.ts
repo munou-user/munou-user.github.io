@@ -1,17 +1,7 @@
-import type { NavItem, SocialLink } from '../types'
-import { profile } from './profile'
+import type { SocialLink } from '../types'
 
-// TODO: pon tus URLs reales.
+// Sin correo público: el contacto es por LinkedIn y el formulario.
 export const socialLinks: SocialLink[] = [
-  { id: 'github', label: 'GitHub', url: 'https://github.com/' },
-  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/' },
-  { id: 'email', label: 'Correo', url: `mailto:${profile.email}` },
-]
-
-export const navItems: NavItem[] = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'habilidades', label: 'Habilidades' },
-  { id: 'contacto', label: 'Contacto' },
+  { id: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/in/andr%C3%A9s-e-jim%C3%A9nez-r-619822235/' },
+  { id: 'github', label: 'GitHub', url: 'https://github.com/munou-user' },
 ]

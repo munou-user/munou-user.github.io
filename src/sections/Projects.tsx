@@ -1,14 +1,16 @@
 import { ProjectCard } from '../components/ProjectCard'
 import { Section } from '../components/Section'
-import { projects } from '../data/projects'
+import { useLanguage } from '../i18n/languageState'
 import styles from './Projects.module.css'
 
-// Los destacados primero
-const sorted = [...projects].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false))
-
 export function Projects() {
+  const { t } = useLanguage()
+  // Los destacados primero
+  const sorted = [...t.projects].sort(
+    (a, b) => Number(b.featured ?? false) - Number(a.featured ?? false),
+  )
   return (
-    <Section id="proyectos" title="Proyectos">
+    <Section id="proyectos" title={t.ui.projectsTitle}>
       <ul className={styles.grid}>
         {sorted.map((p) => (
           <li key={p.id}>

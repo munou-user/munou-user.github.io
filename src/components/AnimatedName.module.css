@@ -1,0 +1,56 @@
+/* Las dos versiones ocupan la misma celda: el layout no salta al cambiar. */
+.wrap {
+  display: inline-grid;
+}
+
+.real,
+.alias {
+  grid-area: 1 / 1;
+  transition:
+    opacity 700ms ease,
+    filter 700ms ease,
+    transform 700ms ease,
+    letter-spacing 700ms ease;
+}
+
+.alias {
+  align-self: center;
+  color: var(--accent);
+  opacity: 0;
+  filter: blur(14px);
+  transform: scale(0.94);
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+.kanji {
+  font-family: 'Yu Gothic', 'Hiragino Sans', 'Noto Sans JP', 'Meiryo', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Estado alias: el nombre real se disuelve como humo y aparece "Munou". */
+.wrap[data-alias='true'] .real {
+  opacity: 0;
+  filter: blur(14px);
+  transform: scale(1.06) translateY(-4px);
+  letter-spacing: 0.1em;
+}
+
+.wrap[data-alias='true'] .alias {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* Sin animación si la persona pidió reducir el movimiento: cambio instantáneo. */
+@media (prefers-reduced-motion: reduce) {
+  .real,
+  .alias {
+    transition: none;
+    filter: none !important;
+    transform: none !important;
+    letter-spacing: inherit !important;
+  }
+}

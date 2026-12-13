@@ -1,15 +1,16 @@
 import { Icon } from '../components/Icon'
-import { profile } from '../data/profile'
 import { socialLinks } from '../data/social'
+import { useLanguage } from '../i18n/languageState'
 import styles from './Footer.module.css'
 
 const year = new Date().getFullYear()
 
 export function Footer() {
+  const { t } = useLanguage()
   return (
     <footer className={styles.footer}>
       <p>
-        © {year} {profile.name}
+        © {year} {t.profile.name}. {t.ui.footerRights}.
       </p>
       <ul className={styles.social}>
         {socialLinks.map((s) => (

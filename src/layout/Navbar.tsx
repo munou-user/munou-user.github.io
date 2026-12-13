@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react'
 import { Icon } from '../components/Icon'
+import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
-import { navItems } from '../data/social'
 import { useActiveSection } from '../hooks/useActiveSection'
-import { profile } from '../data/profile'
+import { useLanguage } from '../i18n/languageState'
 import styles from './Navbar.module.css'
 
-const ids = navItems.map((n) => n.id)
+// Los ids son los mismos en todos los idiomas (son las anclas de la página)
+const ids = ['inicio', 'sobre-mi', 'proyectos', 'habilidades', 'contacto']
 
 export function Navbar() {
+  const { t } = useLanguage()
   const [open, setOpen] = useState(false)
   const active = useActiveSection(ids)
 
@@ -24,12 +26,12 @@ export function Navbar() {
     <header className={styles.header}>
       <div className={styles.bar}>
         <a href="#inicio" className={styles.brand}>
-          {profile.name}
+          {t.profile.name}
         </a>
 
-        <nav aria-label="Principal" className={`${styles.nav} ${open ? styles.open : ''}`}>
+        <nav aria-label={t.ui.mainNav} className={`${styles.nav} ${open ? styles.open : ''}`}>
           <ul>
-            {navItems.slice(1).map((item) => (
+            {t.nav.slice(1).map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -45,11 +47,12 @@ export function Navbar() {
         </nav>
 
         <div className={styles.actions}>
+          <LanguageToggle />
           <ThemeToggle />
           <button
             type="button"
             className={styles.burger}
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={open ? t.ui.closeMenu : t.ui.openMenu}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
