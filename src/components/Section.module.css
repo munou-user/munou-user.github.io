@@ -1,5 +1,15 @@
 .section {
   padding: var(--space-7) var(--space-4);
+  /* Aparición suave: empieza invisible y desplazada; .visible la muestra */
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+.visible {
+  opacity: 1;
+  transform: none;
 }
 
 .inner {
@@ -15,5 +25,12 @@
 @media (min-width: 768px) {
   .section {
     padding: var(--space-8) var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section {
+    opacity: 1;
+    transform: none;
   }
 }
