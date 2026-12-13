@@ -54,17 +54,20 @@
 }
 
 .motto {
-  margin-top: var(--space-3);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-style: italic;
-  letter-spacing: 0.02em;
+  margin-top: var(--space-4);
+  font-family: var(--font-roman);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  /* El latín clásico se escribía solo en mayúsculas, con espacio amplio entre letras */
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
 }
 
 .mottoTranslation {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   color: var(--text-muted);
   font-size: var(--text-sm);
+  font-style: italic;
 }
 
 .disclaimer {

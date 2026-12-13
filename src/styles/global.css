@@ -1,6 +1,8 @@
 /* ---------- Variables de diseño (Fase 3 del documento) ---------- */
 :root {
   --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  /* Lema en capitales romanas (Cinzel está inspirada en las inscripciones de la Columna de Trajano) */
+  --font-roman: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* escala de tamaños */
