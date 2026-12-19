@@ -58,9 +58,9 @@ export function Contact() {
 
   return (
     <Section id="contacto" title={t.ui.contactTitle}>
-      <p className={styles.lead}>{t.ui.contactLead}</p>
+      <p className={styles.lead} data-reveal>{t.ui.contactLead}</p>
 
-      <ul className={styles.social}>
+      <ul className={styles.social} data-reveal>
         {socialLinks.map((s) => (
           <li key={s.id}>
             <a href={s.url} target="_blank" rel="noopener noreferrer">
@@ -70,7 +70,7 @@ export function Contact() {
         ))}
       </ul>
 
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
+      <form className={styles.form} onSubmit={onSubmit} noValidate data-reveal>
         <label>
           {f.name}
           <input name="name" type="text" autoComplete="name" required disabled={!available} />

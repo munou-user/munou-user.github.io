@@ -1,22 +1,12 @@
 .toggle {
-  display: grid;
-  place-items: center;
-  height: 40px;
-  min-width: 40px;
+  composes: frame from './Heraldic.module.css';
+  min-width: 52px;
   padding: 0 var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    border-color var(--ease),
-    color var(--ease);
-}
-.toggle:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background-color: var(--border);
+  font-family: var(--font-nav);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em; /* compensa el espaciado final para centrar el texto */
+  text-transform: uppercase;
 }

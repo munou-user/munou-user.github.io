@@ -12,12 +12,15 @@ Landing page personal · React + TypeScript + Vite · CSS Modules · GitHub Page
 
 ## Donde editar el contenido
 
-Todo el texto vive en `src/data/` (`profile.ts`, `projects.ts`, `skills.ts`, `social.ts`).
-Cambia tambien el nombre/titulo en `index.html` (title y Open Graph).
+Todo el texto vive en `src/data/`: `content.es.ts` y `content.en.ts` (perfil, proyectos,
+habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `site.ts`
+(ajustes, p. ej. `contactEndpoint` del formulario). Cambia tambien el nombre/titulo en
+`index.html` (title y Open Graph).
 
 ## Estructura
 
-- `src/components/` piezas reutilizables (Button, Tag, ProjectCard, ThemeToggle...)
+- `src/components/` piezas reutilizables (Button, Tag, ProjectCard, ThemeToggle, AnimatedName,
+  ImperialCrest = escudo SVG, CrestMotto = lema "Arbeit adelt" junto al escudo, Section...)
 - `src/sections/` Hero, About, Projects, Skills, Contact
 - `src/layout/` Navbar, Footer
 - `src/data/` contenido
@@ -26,6 +29,17 @@ Cambia tambien el nombre/titulo en `index.html` (title y Open Graph).
 - `src/styles/` variables y estilos globales (tema claro/oscuro)
 - `src/assets/` retrato sin fondo (portrait.webp)
 - `docs/` planificacion y referencia de diseno
+
+## Animaciones
+
+- **Aparicion al hacer scroll:** `Section.tsx` observa (IntersectionObserver) los elementos con
+  `data-reveal` (`up` por defecto, `left`, `right`, `group`) y el titulo. Al entrar en pantalla
+  les pone `data-in` y se disparan las animaciones de `Section.module.css` (estilo "brasa"),
+  escalonadas. Sustituye al antiguo hook `useReveal`, que se elimino.
+- **Header:** el escudo respira (halo) y el lema "Arbeit adelt" se escribe letra a letra,
+  se muestra 10 s y reaparece cada 20 s (`CrestMotto.tsx`). El menu usa Cormorant Garamond
+  en versalitas, con una linea que crece al pasar el cursor.
+- Todo respeta `prefers-reduced-motion`.
 
 ## Publicacion en GitHub Pages
 

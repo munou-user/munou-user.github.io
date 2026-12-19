@@ -151,3 +151,8 @@ ul {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Tipografía del header: versalitas sobrias y espaciadas (editorial, corporativa) */
+:root {
+  --font-nav: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+}

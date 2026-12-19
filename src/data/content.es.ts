@@ -43,8 +43,8 @@ export const es: Content = {
       id: 'foto-video',
       title: 'Fotografía y vídeo',
       description:
-        'Colección de mis trabajos de fotografía y vídeo, donde practico composición, iluminación y edición. [CONFIRMAR: ¿qué proyecto es, qué herramientas usaste y qué aprendiste?]',
-      technologies: ['Fotografía', 'Edición de vídeo'],
+        'Álbum de mis trabajos de fotografía y vídeo. Practico composición, iluminación, fotografía de paisaje, fotografía macro y urbana. Nociones en Adobe Lightroom, Sony Vegas y Digital Photo Professional. Kit: Canon EOS M50 Mark II.',
+      technologies: ['Fotografía', 'Edición de vídeo', 'Lightroom', 'Sony Vegas', 'Digital Photo Professional', 'Canon EOS M50 Mark II'],
     },
   ],
   skills: [

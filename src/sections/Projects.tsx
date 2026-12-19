@@ -13,7 +13,7 @@ export function Projects() {
     <Section id="proyectos" title={t.ui.projectsTitle}>
       <ul className={styles.grid}>
         {sorted.map((p) => (
-          <li key={p.id}>
+          <li key={p.id} data-reveal>
             <ProjectCard project={p} />
           </li>
         ))}

@@ -14,7 +14,7 @@ export function Skills() {
           const items = t.skills.filter((s) => s.category === cat)
           if (items.length === 0) return null
           return (
-            <div key={cat}>
+            <div key={cat} data-reveal="group">
               <h3 className={styles.heading}>{t.skillCategoryLabels[cat]}</h3>
               <ul className={styles.list}>
                 {items.map((s) => (

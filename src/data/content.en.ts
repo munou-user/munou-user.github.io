@@ -43,8 +43,8 @@ export const en: Content = {
       id: 'foto-video',
       title: 'Photography and video',
       description:
-        'A collection of my photography and video work, where I practice composition, lighting and editing. [CONFIRM: which project is it, which tools did you use and what did you learn?]',
-      technologies: ['Photography', 'Video editing'],
+        'An album of my photography and video work. I practice composition, lighting, landscape, macro and urban photography. Working knowledge of Adobe Lightroom, Sony Vegas and Digital Photo Professional. Kit: Canon EOS M50 Mark II.',
+      technologies: ['Photography', 'Video editing', 'Lightroom', 'Sony Vegas', 'Digital Photo Professional', 'Canon EOS M50 Mark II'],
     },
   ],
   skills: [

@@ -1,15 +1,10 @@
+/* Aparición al hacer scroll, inspirada en la estética de Diablo:
+   cada elemento marcado con data-reveal emerge de la oscuridad con un destello de brasa
+   (terracota) en el momento en que entra en pantalla (ver Section.tsx).
+   Variantes: up (defecto), left, right, group (sus <li> aparecen en cascada) y title (se "forja"). */
 .section {
+  --ember: var(--accent-2);
   padding: var(--space-7) var(--space-4);
-  /* Aparición suave: empieza invisible y desplazada; .visible la muestra */
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 600ms ease,
-    transform 600ms ease;
-}
-.visible {
-  opacity: 1;
-  transform: none;
 }
 
 .inner {
@@ -19,7 +14,158 @@
 
 .title {
   font-size: var(--text-2xl);
+  margin-bottom: var(--space-3);
+}
+
+/* Filete gótico: línea que se enciende con un rombo luminoso */
+.rule {
+  position: relative;
+  display: block;
+  height: 1px;
+  max-width: 320px;
   margin-bottom: var(--space-5);
+  background: linear-gradient(90deg, var(--ember), color-mix(in srgb, var(--ember) 15%, transparent));
+  transform-origin: left center;
+}
+.rule::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--ember);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ember) 70%, transparent);
+}
+
+/* ---------- Antes de entrar en pantalla: ocultos ---------- */
+.section [data-reveal]:not([data-in]),
+.title:not([data-in]) + .rule {
+  opacity: 0;
+}
+.title:not([data-in]) + .rule {
+  transform: scaleX(0);
+}
+
+/* ---------- Al entrar en pantalla: animaciones (fill "backwards": después quedan los estilos normales) ---------- */
+.section [data-in] {
+  animation: ember 1200ms cubic-bezier(0.25, 0.1, 0.25, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.section [data-in][data-reveal='left'] {
+  animation-name: emberLeft;
+}
+.section [data-in][data-reveal='right'] {
+  animation-name: emberRight;
+}
+.section [data-in][data-reveal='title'] {
+  animation: forge 900ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.title[data-in] + .rule {
+  animation: kindle 800ms 350ms cubic-bezier(0.3, 0.6, 0.2, 1) backwards;
+}
+/* Cascada de los <li> dentro de un grupo (p. ej. las etiquetas de Habilidades) */
+.section [data-in][data-reveal='group'] li {
+  animation: pop 500ms ease-out backwards;
+}
+.section [data-in][data-reveal='group'] li:nth-child(1) { animation-delay: 250ms; }
+.section [data-in][data-reveal='group'] li:nth-child(2) { animation-delay: 330ms; }
+.section [data-in][data-reveal='group'] li:nth-child(3) { animation-delay: 410ms; }
+.section [data-in][data-reveal='group'] li:nth-child(4) { animation-delay: 490ms; }
+.section [data-in][data-reveal='group'] li:nth-child(5) { animation-delay: 570ms; }
+.section [data-in][data-reveal='group'] li:nth-child(6) { animation-delay: 650ms; }
+.section [data-in][data-reveal='group'] li:nth-child(n + 7) { animation-delay: 730ms; }
+
+/* El título golpea la pantalla: entra grande y borroso, con calor, y se asienta */
+@keyframes forge {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(1.12);
+    letter-spacing: 0.16em;
+    filter: blur(10px) brightness(2.4);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0) brightness(1.5);
+    text-shadow: 0 0 22px color-mix(in srgb, var(--ember) 80%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    letter-spacing: normal;
+    filter: none;
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes kindle {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Surge de la oscuridad, con un destello de brasa en el borde */
+@keyframes ember {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.97);
+    filter: brightness(0.45) blur(3px);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ember) 0%, transparent);
+  }
+  /* Resplandor muy difuso y tenue (sombra amplia, sin borde definido) que sube y baja suavemente */
+  50% {
+    opacity: 1;
+    filter: brightness(1) blur(0);
+    box-shadow: 0 0 90px 10px color-mix(in srgb, var(--ember) 9%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: brightness(1) blur(0);
+    box-shadow: 0 0 120px 20px color-mix(in srgb, var(--ember) 0%, transparent);
+  }
+}
+@keyframes emberLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-48px);
+    filter: brightness(0.3) blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes emberRight {
+  0% {
+    opacity: 0;
+    transform: translateX(48px);
+    filter: brightness(0.3) blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: brightness(2) blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -29,8 +175,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section {
+  .section [data-reveal]:not([data-in]),
+  .title:not([data-in]) + .rule {
     opacity: 1;
     transform: none;
+  }
+  .section [data-in],
+  .section [data-in] li,
+  .title[data-in] + .rule {
+    animation: none !important;
   }
 }
