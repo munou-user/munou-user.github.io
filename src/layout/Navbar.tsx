@@ -28,7 +28,7 @@ export function Navbar() {
     <header className={styles.header}>
       <div className={styles.bar}>
         <a href="#inicio" className={styles.brand} aria-label={t.profile.name}>
-          <ImperialCrest size={34} />
+          <ImperialCrest size={46} />
           <CrestMotto />
         </a>
 

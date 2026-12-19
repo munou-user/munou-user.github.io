@@ -40,7 +40,12 @@ export function ImperialCrest({ size = 40 }: { size?: number }) {
       viewBox="0 0 100 120"
       aria-hidden="true"
       focusable="false"
-      style={{ display: 'block', overflow: 'visible' }}
+      style={{
+        display: 'block',
+        overflow: 'visible',
+        // Resplandor dorado alrededor del escudo para darle presencia
+        filter: 'drop-shadow(0 0 7px rgba(232, 184, 88, 0.55)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45))',
+      }}
     >
       <style>{`
         .halo { fill: none; stroke: var(--accent); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: crestGlow 5s ease-in-out infinite; }
@@ -48,26 +53,48 @@ export function ImperialCrest({ size = 40 }: { size?: number }) {
         .eye { fill: var(--crest-field); }
         .feather { fill: none; stroke: var(--crest-field); stroke-width: 0.9; stroke-linecap: round; opacity: 0.4; }
         .tongue, .claw { fill: none; stroke: var(--accent-2); stroke-width: 1.8; stroke-linecap: round; }
-        .gold { fill: var(--accent-2); }
-        .goldline { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .gold { fill: url(#crestGold); }
+        .goldline { fill: none; stroke: url(#crestGold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+        .shine { fill: url(#crestShine); transform: translateX(-140px); animation: crestShine 7s ease-in-out 1.5s infinite; }
+        @keyframes crestShine { 0%, 55% { transform: translateX(-140px); } 85%, 100% { transform: translateX(140px); } }
         @keyframes crestGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-        @media (prefers-reduced-motion: reduce) { .halo { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .halo, .shine { animation: none; } .shine { display: none; } }
       `}</style>
+
+      <defs>
+        <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fbe7a1" />
+          <stop offset="0.45" stopColor="#e2b04a" />
+          <stop offset="1" stopColor="#a8741f" />
+        </linearGradient>
+        <linearGradient id="crestField" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="color-mix(in srgb, var(--crest-field) 70%, #fff)" />
+          <stop offset="1" stopColor="color-mix(in srgb, var(--crest-field) 80%, #d9a441)" />
+        </linearGradient>
+        <linearGradient id="crestShine" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id="crestClip">
+          <path d="M8 8 H92 V58 C92 90 70 108 50 116 C30 108 8 90 8 58 Z" />
+        </clipPath>
+      </defs>
 
       {/* Campo y doble borde */}
       <path
         d="M8 8 H92 V58 C92 90 70 108 50 116 C30 108 8 90 8 58 Z"
-        fill="var(--crest-field)"
-        stroke="var(--accent)"
-        strokeWidth="3"
+        fill="url(#crestField)"
+        stroke="url(#crestGold)"
+        strokeWidth="4"
         strokeLinejoin="round"
       />
       <path
         d="M13 13 H87 V57 C87 86 67 102 50 109 C33 102 13 86 13 57 Z"
         fill="none"
-        stroke="var(--accent)"
-        strokeWidth="0.8"
-        opacity="0.6"
+        stroke="url(#crestGold)"
+        strokeWidth="1"
+        opacity="0.9"
       />
 
       <Half />
@@ -101,6 +128,13 @@ export function ImperialCrest({ size = 40 }: { size?: number }) {
         <path d="M76 66 V96" className="goldline" strokeWidth="1.8" />
         <circle cx="76" cy="62" r="3.6" className="gold" />
         <path d="M76 58.4 V55.5 M74.6 57 H77.4" className="goldline" strokeWidth="1" />
+      </g>
+
+      {/* Destello que cruza el escudo cada pocos segundos */}
+      <g clipPath="url(#crestClip)">
+        <g transform="skewX(-18)">
+          <rect className="shine" x="-30" y="0" width="34" height="120" />
+        </g>
       </g>
     </svg>
   )
