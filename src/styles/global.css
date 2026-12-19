@@ -180,11 +180,16 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  /* Burbujas sin bordes duros: solo un aro tenue y un brillo puntual */
   background:
-    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.5) 0 6%, rgba(255, 255, 255, 0.08) 7% 60%, transparent 62%) 8% 78% / 150px 150px no-repeat,
-    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.45) 0 6%, rgba(255, 255, 255, 0.07) 7% 60%, transparent 62%) 88% 62% / 90px 90px no-repeat,
-    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.4) 0 6%, rgba(255, 255, 255, 0.06) 7% 60%, transparent 62%) 70% 92% / 200px 200px no-repeat,
-    radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.4) 0 6%, rgba(255, 255, 255, 0.06) 7% 60%, transparent 62%) 18% 30% / 60px 60px no-repeat;
+    radial-gradient(circle closest-side at 32% 28%, rgba(255, 255, 255, 0.5), transparent 24%) 8% 78% / 150px 150px no-repeat,
+    radial-gradient(circle closest-side, transparent 80%, rgba(255, 255, 255, 0.25) 96%, transparent 100%) 8% 78% / 150px 150px no-repeat,
+    radial-gradient(circle closest-side at 32% 28%, rgba(255, 255, 255, 0.45), transparent 24%) 88% 62% / 90px 90px no-repeat,
+    radial-gradient(circle closest-side, transparent 80%, rgba(255, 255, 255, 0.23) 96%, transparent 100%) 88% 62% / 90px 90px no-repeat,
+    radial-gradient(circle closest-side at 32% 28%, rgba(255, 255, 255, 0.4), transparent 24%) 70% 92% / 200px 200px no-repeat,
+    radial-gradient(circle closest-side, transparent 80%, rgba(255, 255, 255, 0.20) 96%, transparent 100%) 70% 92% / 200px 200px no-repeat,
+    radial-gradient(circle closest-side at 32% 28%, rgba(255, 255, 255, 0.4), transparent 24%) 18% 30% / 60px 60px no-repeat,
+    radial-gradient(circle closest-side, transparent 80%, rgba(255, 255, 255, 0.20) 96%, transparent 100%) 18% 30% / 60px 60px no-repeat;
   opacity: 0.55;
   animation: bubbles 40s ease-in-out infinite alternate;
 }
