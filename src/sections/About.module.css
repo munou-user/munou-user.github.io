@@ -15,9 +15,11 @@
   gap: var(--space-3);
   align-content: start;
   padding: var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow);
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
 }
 .aside h3 {
   font-size: var(--text-xl);

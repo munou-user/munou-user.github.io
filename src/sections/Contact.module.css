@@ -69,8 +69,8 @@
   padding: 0.7rem 0.9rem;
   font: inherit;
   color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius);
 }
 .form input:focus-visible,

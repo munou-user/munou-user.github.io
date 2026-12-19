@@ -1,61 +1,41 @@
-/* Marco heráldico compartido por los botones del header (idioma y tema):
-   esquinas achaflanadas (como un escudo/cartela), borde fino y un segundo filete interior,
-   igual que el doble borde del escudo imperial. Sobrio: sin ornamento, solo geometría. */
+/* Aero: cápsula/gema de vidrio compartida por los botones del header (idioma y tema).
+   Mantiene el nombre del archivo para no tocar los composes; el marco heráldico previo
+   está en la etiqueta git "medieval-v1". */
 .frame {
-  --cut: 9px;
   position: relative;
   display: grid;
   place-items: center;
   height: 40px;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-pill);
   color: var(--text);
   cursor: pointer;
-  isolation: isolate;
-  /* El "borde" es el fondo; ::before lo tapa dejando 1px visible */
-  background: var(--border);
-  clip-path: polygon(
-    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
-  );
+  overflow: hidden;
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--glass-shadow);
   transition:
     color var(--ease),
-    background-color var(--ease);
+    box-shadow var(--ease),
+    filter var(--ease);
 }
+/* Reflejo de gota en la mitad superior */
 .frame::before {
   content: '';
   position: absolute;
-  inset: 1px;
-  z-index: -1;
-  background: var(--bg);
-  clip-path: inherit;
-}
-/* Filete interior fino en el color de brasa */
-.frame::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
-  clip-path: polygon(
-    5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px),
-    calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px
-  );
+  left: 10%;
+  right: 10%;
+  top: 2px;
+  height: 45%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
   pointer-events: none;
-  transition: border-color var(--ease);
 }
 .frame:hover {
   color: var(--accent);
-  background: var(--accent);
-}
-.frame:hover::after {
-  border-color: var(--accent-2);
-}
-.frame:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  clip-path: none;
-}
-.frame:focus-visible::before,
-.frame:focus-visible::after {
-  clip-path: none;
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--accent) 55%, transparent),
+    var(--glass-shadow);
 }
