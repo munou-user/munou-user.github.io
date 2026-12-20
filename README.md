@@ -20,8 +20,8 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
 ## Estructura
 
 - `src/components/` piezas reutilizables (Button, Tag, ProjectCard, ThemeToggle, AnimatedName,
-  ImperialCrest = escudo SVG, CrestMotto = lema "Arbeit adelt" junto al escudo, Section...)
-- `src/sections/` Hero, About, Projects, Skills, Contact
+  ImperialCrest = escudo SVG, Section...)
+- `src/sections/` Hero, About, Experience, Projects, Skills, Contact
 - `src/layout/` Navbar, Footer
 - `src/data/` contenido
 - `src/types/` tipos TypeScript
@@ -36,8 +36,7 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
   `data-reveal` (`up` por defecto, `left`, `right`, `group`) y el titulo. Al entrar en pantalla
   les pone `data-in` y se disparan las animaciones de `Section.module.css` (estilo "brasa"),
   escalonadas. Sustituye al antiguo hook `useReveal`, que se elimino.
-- **Header:** el escudo respira (halo) y el lema "Arbeit adelt" se escribe letra a letra,
-  se muestra 10 s y reaparece cada 20 s (`CrestMotto.tsx`). El menu usa Cormorant Garamond
+- **Header:** el escudo respira (halo), tiene un destello periodico y el menu usa Cormorant Garamond
   en versalitas, con una linea que crece al pasar el cursor.
 - Todo respeta `prefers-reduced-motion`.
 

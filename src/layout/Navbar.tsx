@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Icon } from '../components/Icon'
-import { CrestMotto } from '../components/CrestMotto'
 import { ImperialCrest } from '../components/ImperialCrest'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { ThemeToggle } from '../components/ThemeToggle'
@@ -29,7 +28,6 @@ export function Navbar() {
       <div className={styles.bar}>
         <a href="#inicio" className={styles.brand} aria-label={t.profile.name}>
           <ImperialCrest size={33} />
-          <CrestMotto />
         </a>
 
         <nav aria-label={t.ui.mainNav} className={`${styles.nav} ${open ? styles.open : ''}`}>

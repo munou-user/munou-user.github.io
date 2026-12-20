@@ -75,7 +75,7 @@
   color: var(--accent);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 980px) {
   .burger {
     display: none;
   }
@@ -96,6 +96,7 @@
 
 /* ---------- Tipografía del header ---------- */
 .nav a {
+  white-space: nowrap;
   position: relative;
   padding: var(--space-1) 0;
   font-family: var(--font-nav);

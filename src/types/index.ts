@@ -25,11 +25,20 @@ export interface Project {
   featured?: boolean
 }
 
-export type SkillCategory = 'development' | 'operations' | 'languages'
+/** Nivel de dominio (o idiomas): agrupa las habilidades en la sección Habilidades. */
+export type SkillCategory = 'proficient' | 'working' | 'basic' | 'languages'
 
 export interface Skill {
   name: string
   category: SkillCategory
+}
+
+export interface Experience {
+  id: string
+  company: string
+  role: string
+  /** Logros y responsabilidades, una frase por elemento. */
+  bullets: string[]
 }
 
 export type SocialId = 'github' | 'linkedin'
@@ -54,6 +63,7 @@ export interface UiText {
   aboutTitle: string
   aboutAsideTitle: string
   aboutAsideText: string
+  experienceTitle: string
   projectsTitle: string
   technologiesLabel: string
   demo: string
@@ -87,6 +97,7 @@ export interface Content {
   ui: UiText
   profile: Profile
   nav: NavItem[]
+  experience: Experience[]
   projects: Project[]
   skills: Skill[]
   skillCategoryLabels: Record<SkillCategory, string>
