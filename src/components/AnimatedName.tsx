@@ -3,7 +3,7 @@ import { useLanguage } from '../i18n/languageState'
 import styles from './AnimatedName.module.css'
 
 // Ciclo del nombre: se muestra "Andrés Jiménez" y, cada 30 s, se transforma en
-// "Munou 無能" durante 3 s. Cambia estas constantes para ajustar los tiempos.
+// "Mumei 無名" durante 3 s. Cambia estas constantes para ajustar los tiempos.
 const FIRST_DELAY_MS = 5_000 // primera transformación, poco después de cargar la página
 const REAL_MS = 27_000 // tiempo mostrando el nombre real
 const ALIAS_MS = 3_000 // tiempo mostrando el alias

@@ -8,8 +8,8 @@ export const es: Content = {
   },
   profile: {
     name: 'Andrés Jiménez',
-    alias: 'Munou',
-    aliasKanji: '無能',
+    alias: 'Mumei',
+    aliasKanji: '無名',
     role: 'Analista operacional · Desarrollador junior en formación',
     motto: 'Labor omnia vincit',
     about: [
