@@ -31,25 +31,27 @@ export const es: Content = {
   ],
   experience: [
     {
+      id: 'tcs-entel',
+      company: 'TATA Consultancy Services',
+      role: 'Analista de Servicios Operacionales para Entel PCS',
+      period: 'Sep. 2024 — Mar. 2026',
+      bullets: [
+        'Recibimos el área B2B de Servicios Móviles y Fijos (ingreso de negocios multicanal) de Entel en plena transición digital, y probamos un sistema basado en Oracle Sales Cloud.',
+        'Tras 3 meses fui elegido Back-Up del servicio de Ingreso de Negocios del segmento Microempresas: mantenía la estabilidad operacional del equipo en un proceso de validación documental, ingreso del negocio al sistema y posterior activación. Ejercí ese rol durante 1,5 años.',
+        'Diseñé workflows que reducían tiempos y mejoraban los indicadores de servicio al cliente, y documenté procesos de trabajo con herramientas como Bizagi y UiPath.',
+        'Gestioné errores de sistema de forma permanente, en comunicación con los equipos de desarrollo ante contingencias que afectaban el ingreso de negocios.',
+        'También fui analista de calidad de operaciones durante 6 meses: auditaba los negocios ingresados por el equipo y medía si cumplían los requisitos y estándares fijados por Entel.',
+      ],
+    },
+    {
       id: 'teleperformance',
       company: 'Teleperformance',
       role: 'Analista BackOffice Contact Center',
+      period: 'Feb. 2022 — Feb. 2024',
       bullets: [
         'A cargo de las áreas de Garantías, Transacciones y Despachos de las tiendas Paris.',
         'Gestioné casos de clientes reales en el CRM, asegurando contactabilidad, viabilidad y soluciones para clientes internos y externos, según las políticas de la empresa.',
         'Audité procesos operacionales para agilizarlos y creé herramientas tecnológicas que cubrían tareas repetitivas.',
-      ],
-    },
-    {
-      id: 'tcs-entel',
-      company: 'TATA Consultancy Services',
-      role: 'Analista de Servicios Operacionales para Entel PCS',
-      bullets: [
-        'Recibimos el área B2B de Servicios Móviles y Fijos (ingreso de negocios multicanal) de Entel en plena transición digital, y probamos un sistema basado en Oracle Sales Cloud.',
-        'Tras 3 meses fui elegido Back-Up del servicio de Ingreso de Negocios del segmento Microempresas: mantenía la estabilidad operacional del equipo en un proceso de validación documental, ingreso del negocio al sistema y posterior activación.',
-        'Diseñé workflows que reducían tiempos y mejoraban los indicadores de servicio al cliente, y documenté procesos de trabajo con herramientas como Bizagi y UiPath.',
-        'Gestioné errores de sistema de forma permanente, en comunicación con los equipos de desarrollo ante contingencias que afectaban el ingreso de negocios.',
-        'También fui analista de calidad de operaciones: auditaba los negocios ingresados por el equipo y medía si cumplían los requisitos y estándares fijados por Entel.',
       ],
     },
   ],
@@ -58,8 +60,8 @@ export const es: Content = {
       id: 'automatizacion-excel',
       title: 'Automatización de planillas y revisiones de calidad',
       description:
-        'Automatización en Excel de las planillas y de las revisiones de calidad del equipo, para reducir tareas manuales y repetitivas.',
-      technologies: ['Excel', 'Automatización', 'Calidad'],
+        'Automatización de las planillas y de las revisiones de calidad del equipo con Excel y VBA, apoyada en .NET y en una base de datos SQL, para reducir tareas manuales y repetitivas.',
+      technologies: ['Excel', 'VBA', '.NET', 'SQL', 'Automatización'],
       featured: true,
     },
     {

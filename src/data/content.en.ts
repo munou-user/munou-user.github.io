@@ -31,25 +31,27 @@ export const en: Content = {
   ],
   experience: [
     {
+      id: 'tcs-entel',
+      company: 'TATA Consultancy Services',
+      role: 'Operational Services Analyst for Entel PCS',
+      period: 'Sep 2024 — Mar 2026',
+      bullets: [
+        "We took over Entel's B2B Mobile and Fixed Services area (multi-channel business intake) in the middle of its digital transition, and tested a system based on Oracle Sales Cloud.",
+        'After 3 months I was chosen as Back-Up for the Business Intake service in the Micro-Business segment: I kept the team operationally stable in a process of document validation, entering the deal into the system and its subsequent activation. I held that role for 1.5 years.',
+        'Designed workflows that cut processing time and improved customer service indicators, and documented work processes with tools such as Bizagi and UiPath.',
+        'Handled system errors on an ongoing basis, working with the development teams during contingencies that affected business intake.',
+        "Also worked as an operations quality analyst for 6 months: I audited the deals entered by the team and measured whether they met Entel's requirements and standards.",
+      ],
+    },
+    {
       id: 'teleperformance',
       company: 'Teleperformance',
       role: 'Contact Center BackOffice Analyst',
+      period: 'Feb 2022 — Feb 2024',
       bullets: [
         'In charge of the Warranties, Transactions and Dispatch areas for Paris stores.',
         'Handled real customer cases in the CRM, ensuring contactability, feasibility and solutions for internal and external customers, in line with company policies.',
         'Audited operational processes to speed them up and built technology tools that covered repetitive tasks.',
-      ],
-    },
-    {
-      id: 'tcs-entel',
-      company: 'TATA Consultancy Services',
-      role: 'Operational Services Analyst for Entel PCS',
-      bullets: [
-        "We took over Entel's B2B Mobile and Fixed Services area (multi-channel business intake) in the middle of its digital transition, and tested a system based on Oracle Sales Cloud.",
-        'After 3 months I was chosen as Back-Up for the Business Intake service in the Micro-Business segment: I kept the team operationally stable in a process of document validation, entering the deal into the system and its subsequent activation.',
-        'Designed workflows that cut processing time and improved customer service indicators, and documented work processes with tools such as Bizagi and UiPath.',
-        'Handled system errors on an ongoing basis, working with the development teams during contingencies that affected business intake.',
-        "Also worked as an operations quality analyst: I audited the deals entered by the team and measured whether they met Entel's requirements and standards.",
       ],
     },
   ],
@@ -58,8 +60,8 @@ export const en: Content = {
       id: 'automatizacion-excel',
       title: 'Spreadsheet and quality-review automation',
       description:
-        "Excel automation of the team's spreadsheets and quality reviews, to cut manual and repetitive tasks.",
-      technologies: ['Excel', 'Automation', 'Quality'],
+        "Automation of the team's spreadsheets and quality reviews with Excel and VBA, backed by .NET and a SQL database, to cut manual and repetitive tasks.",
+      technologies: ['Excel', 'VBA', '.NET', 'SQL', 'Automation'],
       featured: true,
     },
     {

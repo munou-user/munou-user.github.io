@@ -37,6 +37,8 @@ export interface Experience {
   id: string
   company: string
   role: string
+  /** Periodo, ya formateado para el idioma (p. ej. "Sep. 2024 — Mar. 2026"). */
+  period: string
   /** Logros y responsabilidades, una frase por elemento. */
   bullets: string[]
 }
