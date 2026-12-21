@@ -20,7 +20,7 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
 ## Estructura
 
 - `src/components/` piezas reutilizables (Button, Tag, ProjectCard, ThemeToggle, AnimatedName,
-  ImperialCrest = escudo SVG, Section...)
+  ImperialCrest = escudo SVG dorado, Heraldic.module.css = capsulas de vidrio, Section...)
 - `src/sections/` Hero, About, Experience, Projects, Skills, Contact
 - `src/layout/` Navbar, Footer
 - `src/data/` contenido
@@ -36,9 +36,35 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
   `data-reveal` (`up` por defecto, `left`, `right`, `group`) y el titulo. Al entrar en pantalla
   les pone `data-in` y se disparan las animaciones de `Section.module.css` (estilo "brasa"),
   escalonadas. Sustituye al antiguo hook `useReveal`, que se elimino.
-- **Header:** el escudo respira (halo), tiene un destello periodico y el menu usa Cormorant Garamond
-  en versalitas, con una linea que crece al pasar el cursor.
+- **Header:** el escudo (33 px de ancho, dorado, con brillo) tiene un destello periodico y el menu
+  usa Cormorant Garamond en versalitas, con una linea que crece al pasar el cursor.
 - Todo respeta `prefers-reduced-motion`.
+
+## Estilo visual (rama `rediseno-aero`)
+
+Fondo oscuro/claro con "vidrio" translucido (estilo Frutiger Aero sobrio): tokens `--glass`,
+`--glass-edge`, `--glass-shadow` y `--sky` en `src/styles/global.css`. Botones EN y tema son capsulas
+de vidrio con reflejo (`Heraldic.module.css`); el boton principal es tipo gel. Sin burbujas ni lema.
+Fuentes: Cinzel, Cormorant Garamond, Oswald y Poppins.
+
+## Formulario de contacto
+
+Activo mediante Formspree: la URL esta en `src/data/site.ts` (`contactEndpoint`; es publica por
+diseno, no es un secreto). Incluye campo trampa `website` contra spam. El correo personal no se publica.
+
+## Ramas y versiones
+
+- `main`: version medieval publicada + endpoint del formulario. **No** tiene Experiencia ni el estilo Aero.
+- `rediseno-aero`: version actual (Aero, seccion Experiencia, proyectos de trabajo, habilidades por
+  nivel, alias Mumei, sin lema). **Aun no se ha subido a GitHub.**
+- Etiqueta `medieval-v1`: copia del diseno medieval anterior, para poder volver.
+
+Para publicar el rediseno: fusionar `rediseno-aero` en `main` y hacer push (deploy automatico).
+
+## Pendiente
+
+Ver "QUE SIGUE" en `Planificacion_Portafolio.txt`: reescribir la tarjeta "Este portafolio",
+alinear habilidades con el CV, imagen Open Graph y `theme-color`, Lighthouse, prueba en movil real.
 
 ## Publicacion en GitHub Pages
 
