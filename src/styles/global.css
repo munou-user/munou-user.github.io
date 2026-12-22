@@ -98,7 +98,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--sky) fixed, var(--bg);
+  background: var(--sky), var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--text-base);
