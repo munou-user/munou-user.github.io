@@ -32,10 +32,7 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
 
 ## Animaciones
 
-- **Aparicion al hacer scroll:** `Section.tsx` observa (IntersectionObserver) los elementos con
-  `data-reveal` (`up` por defecto, `left`, `right`, `group`) y el titulo. Al entrar en pantalla
-  les pone `data-in` y se disparan las animaciones de `Section.module.css` (solo opacidad y
-  desplazamiento, para que no haya tirones en la primera carga), escalonadas. Sustituye al antiguo hook `useReveal`, que se elimino.
+- **Al hacer scroll no hay animaciones:** se quitaron porque daban tirones en la primera carga.
 - **Header:** el escudo (33 px de ancho, dorado, con brillo) tiene un destello periodico y el menu
   usa Cormorant Garamond en versalitas, con una linea que crece al pasar el cursor.
 - Todo respeta `prefers-reduced-motion`.
@@ -66,8 +63,7 @@ El CV descargable depende del idioma: `ui.cvUrl` apunta a `public/cv.pdf` (ES) o
 
 ## Fondos por apartado
 
-Cada `Section` tiene fondo propio (brillos + textura + tinte en las pares) que se desvanece arriba y abajo para fundirse con el vecino, definido en
-`src/components/Section.module.css` con `:nth-of-type`; el orden en `App.tsx` decide cual lleva cual.
+Los apartados pares llevan un tinte suave (`Section.module.css`).
 
 ## Minijuego del pie de pagina
 

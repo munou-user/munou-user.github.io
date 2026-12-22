@@ -1,52 +1,12 @@
-/* Aparición al hacer scroll: cada elemento marcado con data-reveal se funde y se desplaza un poco
-   en el momento en que entra en pantalla (ver Section.tsx). Solo se animan opacidad y transform:
-   el desenfoque, el brillo y las sombras animadas daban tirones en la primera carga.
-   Variantes: up (defecto), left, right, group (sus <li> aparecen en cascada) y title. */
+/* Contenedor de cada apartado. Sin animaciones ni texturas al bajar: daban tirones en la primera carga. */
 .section {
   --ember: var(--accent-2);
-  /* Fondo propio de cada apartado (capa ::before): brillos + tinte + textura. */
-  --ink: color-mix(in srgb, var(--text) 3.5%, transparent);
-  --tint: transparent;
-  --glow-a: color-mix(in srgb, var(--accent) 11%, transparent);
-  --glow-b: color-mix(in srgb, var(--accent-2) 7%, transparent);
-  --glow-pos: 8% 22%;
-  --texture: radial-gradient(circle at 1px 1px, var(--ink) 1.1px, transparent 1.6px) 0 0 / 22px 22px;
-  position: relative;
-  isolation: isolate;
   padding: var(--space-7) var(--space-4);
 }
-
-/* La capa de fondo sobresale 80 px por arriba y por abajo y se desvanece en ambos extremos,
-   así cada apartado se funde con el vecino en lugar de cortarse con una línea. */
-.section::before {
-  content: '';
-  position: absolute;
-  inset: -80px 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    var(--texture),
-    radial-gradient(760px 420px at var(--glow-pos), var(--glow-a), transparent 70%),
-    radial-gradient(620px 360px at 94% 80%, var(--glow-b), transparent 70%),
-    linear-gradient(to bottom, transparent, var(--tint) 160px, var(--tint) calc(100% - 160px), transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
-}
-
-/* Se alternan tres texturas (puntos, líneas diagonales y cuadrícula) y, en las pares,
-   un tinte más marcado: cada apartado se distingue del vecino sin cortes bruscos. */
-.section:nth-of-type(3n + 2) {
-  --texture: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 16px);
-  --glow-pos: 92% 22%;
-}
-.section:nth-of-type(3n) {
-  --texture:
-    linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 34px 34px,
-    linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 34px 34px;
-  --glow-pos: 50% 22%;
-}
+/* Los apartados pares llevan un tinte suave que se funde arriba y abajo */
 .section:nth-of-type(even) {
   --tint: color-mix(in srgb, var(--accent) 5%, transparent);
+  background: linear-gradient(to bottom, transparent, var(--tint) 160px, var(--tint) calc(100% - 160px), transparent);
 }
 
 .inner {
@@ -81,95 +41,8 @@
   box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ember) 70%, transparent);
 }
 
-/* ---------- Antes de entrar en pantalla: ocultos ---------- */
-.section [data-reveal]:not([data-in]),
-.title:not([data-in]) + .rule {
-  opacity: 0;
-}
-.title:not([data-in]) + .rule {
-  transform: scaleX(0);
-}
-
-/* ---------- Al entrar en pantalla: animaciones (fill "backwards": después quedan los estilos normales) ---------- */
-.section [data-in] {
-  animation: rise 600ms ease-out backwards;
-  animation-delay: var(--d, 0ms);
-}
-.section [data-in][data-reveal='left'] {
-  animation-name: fromLeft;
-}
-.section [data-in][data-reveal='right'] {
-  animation-name: fromRight;
-}
-.section [data-in][data-reveal='title'] {
-  animation: rise 500ms ease-out backwards;
-}
-.title[data-in] + .rule {
-  animation: kindle 800ms 350ms cubic-bezier(0.3, 0.6, 0.2, 1) backwards;
-}
-/* Cascada de los <li> dentro de un grupo (p. ej. las etiquetas de Habilidades) */
-.section [data-in][data-reveal='group'] li {
-  animation: pop 350ms ease-out backwards;
-}
-.section [data-in][data-reveal='group'] li:nth-child(1) { animation-delay: 100ms; }
-.section [data-in][data-reveal='group'] li:nth-child(2) { animation-delay: 130ms; }
-.section [data-in][data-reveal='group'] li:nth-child(3) { animation-delay: 160ms; }
-.section [data-in][data-reveal='group'] li:nth-child(4) { animation-delay: 190ms; }
-.section [data-in][data-reveal='group'] li:nth-child(5) { animation-delay: 220ms; }
-.section [data-in][data-reveal='group'] li:nth-child(6) { animation-delay: 250ms; }
-.section [data-in][data-reveal='group'] li:nth-child(n + 7) { animation-delay: 280ms; }
-
-@keyframes kindle {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes fromLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-32px);
-  }
-}
-@keyframes fromRight {
-  from {
-    opacity: 0;
-    transform: translateX(32px);
-  }
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
 @media (min-width: 768px) {
   .section {
     padding: var(--space-8) var(--space-5);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section [data-reveal]:not([data-in]),
-  .title:not([data-in]) + .rule {
-    opacity: 1;
-    transform: none;
-  }
-  .section [data-in],
-  .section [data-in] li,
-  .title[data-in] + .rule {
-    animation: none !important;
   }
 }
