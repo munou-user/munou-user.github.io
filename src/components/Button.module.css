@@ -43,7 +43,6 @@
 .ghost {
   color: var(--text);
   background: var(--glass);
-  backdrop-filter: blur(10px);
   border-color: var(--glass-edge);
   box-shadow: var(--glass-shadow);
 }
