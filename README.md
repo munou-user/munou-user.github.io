@@ -63,7 +63,8 @@ El CV descargable depende del idioma: `ui.cvUrl` apunta a `public/cv.pdf` (ES) o
 
 ## Fondos por apartado
 
-Los apartados pares llevan un tinte suave (`Section.module.css`).
+Cada `Section` tiene fondo propio (brillos + textura + tinte en las pares) que se desvanece arriba y abajo para fundirse con el vecino, definido en
+`src/components/Section.module.css` con `:nth-of-type`; el orden en `App.tsx` decide cual lleva cual.
 
 ## Minijuego del pie de pagina
 
