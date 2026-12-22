@@ -2,20 +2,20 @@ import type { Content } from '../types'
 
 export const es: Content = {
   meta: {
-    title: 'Andrés Jiménez · Analista operacional y desarrollador junior',
+    title: 'Andrés Jiménez · Analista de operaciones y workflows',
     description:
-      'Portafolio de Andrés Jiménez: analista operacional con más de 4 años en B2B y BPO, en formación como desarrollador de software.',
+      'Portafolio de Andrés Jiménez: analista de operaciones y workflows con más de 4 años en B2B y BPO, y desarrollador junior con IA.',
   },
   profile: {
     name: 'Andrés Jiménez',
     alias: 'Mumei',
     aliasKanji: '無名',
-    role: 'Analista operacional · Desarrollador junior en formación',
+    role: 'Analista de operaciones y workflows · Desarrollador junior con IA',
     motto: 'Labor omnia vincit',
     about: [
       'Analista operacional con más de 4 años en operaciones B2B y BPO, gestionando incidencias y analizando flujos de trabajo en plataformas CRM, ERP e ITSM, en telecomunicaciones y retail.',
       'Autodidacta y entusiasta de los procesos operacionales: ya he automatizado planillas y revisiones de calidad con Excel, VBA, .NET y SQL, y diseñado flujos con Bizagi y UiPath.',
-      'Hoy sigo aprendiendo desarrollo de software para automatizar y ordenar esos procesos, y busco mi primera oportunidad como desarrollador junior.',
+      'Hoy me formo como desarrollador junior apoyándome en IA generativa para automatizar y ordenar esos procesos. Mi fuerte sigue siendo la operación y los workflows; busco mi primera oportunidad en desarrollo.',
       'Venezolano radicado en Santiago de Chile.',
     ],
     location: 'Santiago, Chile',
@@ -25,6 +25,7 @@ export const es: Content = {
     { id: 'inicio', label: 'Inicio' },
     { id: 'sobre-mi', label: 'Sobre mí' },
     { id: 'experiencia', label: 'Experiencia' },
+    { id: 'educacion', label: 'Educación' },
     { id: 'proyectos', label: 'Proyectos' },
     { id: 'habilidades', label: 'Habilidades' },
     { id: 'contacto', label: 'Contacto' },
@@ -65,6 +66,11 @@ export const es: Content = {
       ],
     },
   ],
+  education: [
+    { id: 'media', title: 'Educación Media completa', status: 'Egresado' },
+    { id: 'quimica', title: 'Ingeniería en Química', status: 'En pausa · 50 % cursado' },
+    { id: 'industrial', title: 'Ingeniería Industrial (Técnico Superior)', status: 'En pausa · 50 % cursado' },
+  ],
   projects: [
     {
       id: 'automatizacion-excel',
@@ -76,6 +82,7 @@ export const es: Content = {
     },
     {
       id: 'hub-interno',
+      hidden: true,
       title: 'Hub interno de registro de trabajo',
       description:
         'Proyecto de un hub interno propio que permitía registrar de forma eficiente el trabajo de los equipos.',
@@ -84,6 +91,7 @@ export const es: Content = {
     },
     {
       id: 'flujos-operacionales',
+      hidden: true,
       title: 'Flujos operacionales',
       description:
         'Creación de flujos operacionales con Bizagi y de workflows con UiPath, para ordenar y agilizar los procesos del equipo.',
@@ -94,7 +102,7 @@ export const es: Content = {
       id: 'portafolio',
       title: 'Este portafolio',
       description:
-        'Mi primer proyecto: una landing page bilingüe construida desde cero. Resuelve la necesidad de presentarme ante reclutadores de forma clara y rápida. Aprendí a organizar un proyecto en componentes, a tipar los datos con TypeScript y a publicar con GitHub Actions.',
+        'Landing page bilingüe que armé con apoyo de IA generativa para presentar mi perfil de analista operacional en transición hacia el desarrollo. Yo definí el contenido, el diseño y la estructura; la IA aceleró el código. Aprendí a organizar un proyecto en componentes React, a tipar datos con TypeScript y a publicar con GitHub Actions.',
       technologies: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'GitHub Pages'],
       demoUrl: 'https://munou-user.github.io/',
       repoUrl: 'https://github.com/munou-user/munou-user.github.io',
@@ -104,33 +112,44 @@ export const es: Content = {
       id: 'foto-video',
       title: 'Fotografía y vídeo',
       description:
-        'Álbum de mis trabajos de fotografía y vídeo. Practico composición, iluminación, fotografía de paisaje, fotografía macro y urbana. Nociones en Adobe Lightroom, Sony Vegas y Digital Photo Professional. Kit: Canon EOS M50 Mark II.',
-      technologies: ['Fotografía', 'Edición de vídeo', 'Lightroom', 'Sony Vegas', 'Digital Photo Professional', 'Canon EOS M50 Mark II'],
+        'Álbum de mis trabajos de fotografía y vídeo. Practico composición, iluminación, fotografía de paisaje, fotografía macro y urbana. Nociones en Adobe Lightroom, Sony Vegas y Digital Photo Professional.',
+      technologies: ['Fotografía', 'Edición de vídeo', 'Lightroom', 'Sony Vegas', 'Digital Photo Professional'],
     },
   ],
   skills: [
-    { name: 'Excel', category: 'proficient' },
+    { name: 'Análisis operacional', category: 'proficient' },
+    { name: 'Diseño de workflows', category: 'proficient' },
+    { name: 'Gestión de incidencias y casos', category: 'proficient' },
+    { name: 'Auditoría de calidad de procesos', category: 'proficient' },
     { name: 'CRM (Salesforce, Siebel)', category: 'proficient' },
     { name: 'Oracle Sales Cloud', category: 'proficient' },
     { name: 'ERP', category: 'proficient' },
     { name: 'ITSM', category: 'proficient' },
+    { name: 'Excel', category: 'proficient' },
     { name: 'Microsoft Office', category: 'proficient' },
-    { name: 'React', category: 'working' },
-    { name: 'TypeScript', category: 'working' },
-    { name: 'JavaScript', category: 'working' },
+    { name: 'VBA', category: 'working' },
+    { name: 'SQL', category: 'working' },
     { name: 'Git y GitHub', category: 'working' },
-    { name: 'Bizagi', category: 'working' },
-    { name: 'UiPath', category: 'working' },
     { name: 'IA generativa / automatización', category: 'working' },
+    { name: 'React', category: 'basic' },
+    { name: 'TypeScript', category: 'basic' },
+    { name: 'JavaScript', category: 'basic' },
+    { name: '.NET', category: 'basic' },
     { name: 'Java', category: 'basic' },
     { name: 'PHP', category: 'basic' },
+    { name: 'Proactividad', category: 'soft' },
+    { name: 'Orientación al servicio', category: 'soft' },
+    { name: 'Trabajo en equipo', category: 'soft' },
+    { name: 'Resolución de conflictos', category: 'soft' },
+    { name: 'Adaptabilidad', category: 'soft' },
     { name: 'Español (nativo)', category: 'languages' },
     { name: 'Inglés (avanzado)', category: 'languages' },
   ],
   skillCategoryLabels: {
     proficient: 'Dominio',
     working: 'Uso habitual',
-    basic: 'Nociones',
+    basic: 'Nociones (desarrollo con apoyo de IA)',
+    soft: 'Competencias blandas',
     languages: 'Idiomas',
   },
   ui: {
@@ -142,6 +161,7 @@ export const es: Content = {
     aboutAsideTitle: 'Hablemos',
     aboutAsideText: 'Estoy abierto a nuevas oportunidades y colaboraciones.',
     experienceTitle: 'Experiencia',
+    educationTitle: 'Educación',
     projectsTitle: 'Proyectos',
     technologiesLabel: 'Tecnologías',
     demo: 'Demo',
@@ -165,9 +185,15 @@ export const es: Content = {
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     mainNav: 'Principal',
-    switchLang: 'Cambiar idioma a inglés (EN)',
+    switchLang: 'EN: cambiar idioma a inglés',
     switchLangShort: 'EN',
     footerRights: 'Todos los derechos reservados',
     cvDisclaimer: 'CV con datos de contacto personales disponibles a solicitud.',
+    cvUrl: './cv.pdf',
+    game: {
+      label: 'Minijuego: molinero, molino y almacén',
+      hint: 'Haz clic en la escena para mover al molinero (o usa las flechas ← →). Lleva los sacos del molino al almacén, de uno en uno; al entregar 10, ¡sorpresa!',
+      done: '¡10 sacos entregados en el almacén!',
+    },
   },
 }

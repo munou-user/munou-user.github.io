@@ -104,7 +104,7 @@
 
 .role {
   margin-top: var(--space-2);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 500;
 }
 
@@ -129,8 +129,9 @@
   display: block;
   width: 100%;
   height: auto;
-  /* Suaviza la foto sin alterarla: menos saturación y contraste, un toque cálido */
-  filter: saturate(0.8) contrast(0.94) brightness(0.98) sepia(0.1);
+  /* Retoque por CSS (el archivo original no se toca): más contraste y color, algo menos de brillo
+     y un toque cálido para que el tono de piel se vea más natural y menos lavado */
+  filter: saturate(0.92) contrast(1.1) brightness(0.93) sepia(0.1) blur(0.3px);
 }
 
 @media (min-width: 768px) {

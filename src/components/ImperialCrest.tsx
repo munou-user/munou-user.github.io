@@ -47,11 +47,9 @@ export function ImperialCrest({ size = 40 }: { size?: number }) {
       }}
     >
       <style>{`
-        .halo { fill: none; stroke: url(#crestGold); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: crestGlow 5s ease-in-out infinite; }
         .eagle { fill: var(--crest-eagle); }
         .eye { fill: var(--crest-field); }
         .feather { fill: none; stroke: var(--crest-field); stroke-width: 0.9; stroke-linecap: round; opacity: 0.4; }
-        .plume { fill: var(--crest-eagle); stroke: var(--crest-field); stroke-width: 0.4; stroke-opacity: 0.32; stroke-linejoin: round; }
         .eyeball { fill: #f6e7b4; }
         .pupil { fill: var(--crest-eagle); }
         .leg { fill: none; stroke: var(--crest-eagle); stroke-width: 4; stroke-linecap: round; }
@@ -60,8 +58,7 @@ export function ImperialCrest({ size = 40 }: { size?: number }) {
         .goldline { fill: none; stroke: url(#crestGold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
         .shine { fill: url(#crestShine); transform: translateX(-140px); animation: crestShine 7s ease-in-out 1.5s infinite; }
         @keyframes crestShine { 0%, 55% { transform: translateX(-140px); } 85%, 100% { transform: translateX(140px); } }
-        @keyframes crestGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
-        @media (prefers-reduced-motion: reduce) { .halo, .shine { animation: none; } .shine { display: none; } }
+        @media (prefers-reduced-motion: reduce) { .shine { animation: none; display: none; } }
       `}</style>
 
       <defs>

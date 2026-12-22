@@ -29,7 +29,7 @@
   right: 0;
   height: 52%;
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
+  background: linear-gradient(180deg, rgba(255, 255, 255, var(--gloss)), rgba(255, 255, 255, 0.04));
   pointer-events: none;
 }
 .frame:hover {

@@ -2,20 +2,20 @@ import type { Content } from '../types'
 
 export const en: Content = {
   meta: {
-    title: 'Andrés Jiménez · Operations analyst and junior developer',
+    title: 'Andrés Jiménez · Operations and workflow analyst',
     description:
-      "Andrés Jiménez's portfolio: operations analyst with over 4 years in B2B and BPO, training as a software developer.",
+      "Andrés Jiménez's portfolio: operations and workflow analyst with over 4 years in B2B and BPO, and junior developer with AI.",
   },
   profile: {
     name: 'Andrés Jiménez',
     alias: 'Mumei',
     aliasKanji: '無名',
-    role: 'Operations analyst · Junior developer in training',
+    role: 'Operations & workflow analyst · Junior developer with AI',
     motto: 'Labor omnia vincit',
     about: [
       'Operations analyst with over 4 years in B2B operations and BPO, handling incidents and analyzing workflows across CRM, ERP and ITSM platforms in telecommunications and retail.',
       'Self-taught and an enthusiast of operational processes: I have already automated spreadsheets and quality reviews with Excel, VBA, .NET and SQL, and designed workflows with Bizagi and UiPath.',
-      "Today I'm still learning software development to automate and streamline those processes, and I'm looking for my first opportunity as a junior developer.",
+      "Today I'm training as a junior developer, using generative AI to automate and streamline those processes. My strength is still operations and workflows; I'm looking for my first opportunity in development.",
       'Venezuelan, based in Santiago, Chile.',
     ],
     location: 'Santiago, Chile',
@@ -25,6 +25,7 @@ export const en: Content = {
     { id: 'inicio', label: 'Home' },
     { id: 'sobre-mi', label: 'About' },
     { id: 'experiencia', label: 'Experience' },
+    { id: 'educacion', label: 'Education' },
     { id: 'proyectos', label: 'Projects' },
     { id: 'habilidades', label: 'Skills' },
     { id: 'contacto', label: 'Contact' },
@@ -65,6 +66,11 @@ export const en: Content = {
       ],
     },
   ],
+  education: [
+    { id: 'media', title: 'High school diploma', status: 'Graduated' },
+    { id: 'quimica', title: 'Chemical Engineering', status: 'On hold · 50% completed' },
+    { id: 'industrial', title: 'Industrial Engineering (Higher Technician)', status: 'On hold · 50% completed' },
+  ],
   projects: [
     {
       id: 'automatizacion-excel',
@@ -76,6 +82,7 @@ export const en: Content = {
     },
     {
       id: 'hub-interno',
+      hidden: true,
       title: 'Internal work-tracking hub',
       description:
         'A project for an internal hub of my own that let teams log their work efficiently.',
@@ -84,6 +91,7 @@ export const en: Content = {
     },
     {
       id: 'flujos-operacionales',
+      hidden: true,
       title: 'Operational workflows',
       description:
         'Built operational flows with Bizagi and workflows with UiPath, to organize and speed up the team\'s processes.',
@@ -94,7 +102,7 @@ export const en: Content = {
       id: 'portafolio',
       title: 'This portfolio',
       description:
-        'My first project: a bilingual landing page built from scratch. It solves the need to introduce myself clearly and quickly to recruiters. I learned to organize a project into components, type data with TypeScript and deploy with GitHub Actions.',
+        'A bilingual landing page I built with generative AI assistance to present my profile as an operations analyst moving into development. I defined the content, design and structure; AI sped up the code. I learned to organize a project into React components, type data with TypeScript and deploy with GitHub Actions.',
       technologies: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'GitHub Pages'],
       demoUrl: 'https://munou-user.github.io/',
       repoUrl: 'https://github.com/munou-user/munou-user.github.io',
@@ -104,33 +112,44 @@ export const en: Content = {
       id: 'foto-video',
       title: 'Photography and video',
       description:
-        'An album of my photography and video work. I practice composition, lighting, landscape, macro and urban photography. Working knowledge of Adobe Lightroom, Sony Vegas and Digital Photo Professional. Kit: Canon EOS M50 Mark II.',
-      technologies: ['Photography', 'Video editing', 'Lightroom', 'Sony Vegas', 'Digital Photo Professional', 'Canon EOS M50 Mark II'],
+        'An album of my photography and video work. I practice composition, lighting, landscape, macro and urban photography. Working knowledge of Adobe Lightroom, Sony Vegas and Digital Photo Professional.',
+      technologies: ['Photography', 'Video editing', 'Lightroom', 'Sony Vegas', 'Digital Photo Professional'],
     },
   ],
   skills: [
-    { name: 'Excel', category: 'proficient' },
+    { name: 'Operations analysis', category: 'proficient' },
+    { name: 'Workflow design', category: 'proficient' },
+    { name: 'Incident and case management', category: 'proficient' },
+    { name: 'Process quality auditing', category: 'proficient' },
     { name: 'CRM (Salesforce, Siebel)', category: 'proficient' },
     { name: 'Oracle Sales Cloud', category: 'proficient' },
     { name: 'ERP', category: 'proficient' },
     { name: 'ITSM', category: 'proficient' },
+    { name: 'Excel', category: 'proficient' },
     { name: 'Microsoft Office', category: 'proficient' },
-    { name: 'React', category: 'working' },
-    { name: 'TypeScript', category: 'working' },
-    { name: 'JavaScript', category: 'working' },
+    { name: 'VBA', category: 'working' },
+    { name: 'SQL', category: 'working' },
     { name: 'Git and GitHub', category: 'working' },
-    { name: 'Bizagi', category: 'working' },
-    { name: 'UiPath', category: 'working' },
     { name: 'Generative AI / automation', category: 'working' },
+    { name: 'React', category: 'basic' },
+    { name: 'TypeScript', category: 'basic' },
+    { name: 'JavaScript', category: 'basic' },
+    { name: '.NET', category: 'basic' },
     { name: 'Java', category: 'basic' },
     { name: 'PHP', category: 'basic' },
+    { name: 'Proactivity', category: 'soft' },
+    { name: 'Customer service orientation', category: 'soft' },
+    { name: 'Teamwork', category: 'soft' },
+    { name: 'Conflict resolution', category: 'soft' },
+    { name: 'Adaptability', category: 'soft' },
     { name: 'Spanish (native)', category: 'languages' },
     { name: 'English (advanced)', category: 'languages' },
   ],
   skillCategoryLabels: {
     proficient: 'Proficient',
     working: 'Working knowledge',
-    basic: 'Basics',
+    basic: 'Basics (AI-assisted development)',
+    soft: 'Soft skills',
     languages: 'Languages',
   },
   ui: {
@@ -142,6 +161,7 @@ export const en: Content = {
     aboutAsideTitle: "Let's talk",
     aboutAsideText: "I'm open to new opportunities and collaborations.",
     experienceTitle: 'Experience',
+    educationTitle: 'Education',
     projectsTitle: 'Projects',
     technologiesLabel: 'Technologies',
     demo: 'Demo',
@@ -165,9 +185,15 @@ export const en: Content = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     mainNav: 'Main',
-    switchLang: 'Switch language to Spanish (ES)',
+    switchLang: 'ES: switch language to Spanish',
     switchLangShort: 'ES',
     footerRights: 'All rights reserved',
     cvDisclaimer: 'CV with personal contact details available upon request.',
+    cvUrl: './cv-en.pdf',
+    game: {
+      label: 'Mini-game: miller, windmill and warehouse',
+      hint: 'Click the scene to move the miller (or use the ← → arrow keys). Carry the sacks from the windmill to the warehouse, one at a time; deliver 10 for a surprise!',
+      done: '10 sacks delivered to the warehouse!',
+    },
   },
 }

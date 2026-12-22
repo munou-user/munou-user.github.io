@@ -1,15 +1,21 @@
+/* Pie de página a todo el ancho: la escena del molino (que se funde con el fondo de la página)
+   y, debajo, los créditos sobre el mismo fondo. */
 .footer {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  margin: var(--space-4) auto 0;
+  padding: var(--space-4);
   max-width: var(--container);
-  margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
   border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: var(--text-sm);
 }
 
 .social {

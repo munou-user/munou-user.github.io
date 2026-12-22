@@ -38,8 +38,12 @@
   --bg: #0a1519;
   --surface: rgba(255, 255, 255, 0.06);
   --text: #eef4e6;
-  --text-muted: #b4c7c0;
+  --text-muted: #c4d5ce;
   --accent: #8fd1a6;
+  /* Acento para texto sobre fondos con brillo verde (más oscuro en el tema claro) */
+  --accent-text: #8fd1a6;
+  /* Intensidad del reflejo de gel de los botones de vidrio */
+  --gloss: 0.26;
   --accent-contrast: #08201a;
   --accent-2: #f0956b;
   --border: rgba(255, 255, 255, 0.16);
@@ -61,8 +65,10 @@
   --bg: #d9eef0;
   --surface: rgba(255, 255, 255, 0.55);
   --text: #12302b;
-  --text-muted: #3b5a54;
+  --text-muted: #2c4a44;
   --accent: #1b6a50;
+  --accent-text: #0f4a36;
+  --gloss: 0.42;
   --accent-contrast: #ffffff;
   --accent-2: #a8482a;
   --border: rgba(255, 255, 255, 0.75);

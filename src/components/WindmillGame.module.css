@@ -1,0 +1,36 @@
+/* La escena ocupa todo el ancho de la ventana y es parte del pie de página.
+   Sus cuatro bordes se desvanecen (máscara) para fundirse con el fondo. */
+.scene {
+  position: relative;
+  /* Ocupa todo el ancho; la altura se mantiene discreta (el lienzo se ensancha, el dibujo no crece) */
+  width: 100%;
+  line-height: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* La proporción la fija el motor (ancho lógico / 96 filas): se recorta el cielo vacío de arriba */
+  object-fit: cover;
+  object-position: bottom;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: manipulation;
+  /* Colores algo más apagados para que no robe protagonismo al contenido */
+  opacity: 0.88;
+  filter: saturate(0.82);
+  /* Los cuatro bordes se funden con el fondo de la página */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0, #000 13%, #000 82%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0, #000 13%, #000 82%, transparent 100%),
+    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+.canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}

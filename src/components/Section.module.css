@@ -4,7 +4,49 @@
    Variantes: up (defecto), left, right, group (sus <li> aparecen en cascada) y title (se "forja"). */
 .section {
   --ember: var(--accent-2);
+  /* Fondo propio de cada apartado (capa ::before): brillos + tinte + textura. */
+  --ink: color-mix(in srgb, var(--text) 3.5%, transparent);
+  --tint: transparent;
+  --glow-a: color-mix(in srgb, var(--accent) 11%, transparent);
+  --glow-b: color-mix(in srgb, var(--accent-2) 7%, transparent);
+  --glow-pos: 8% 22%;
+  --texture: radial-gradient(circle at 1px 1px, var(--ink) 1.1px, transparent 1.6px) 0 0 / 22px 22px;
+  position: relative;
+  isolation: isolate;
   padding: var(--space-7) var(--space-4);
+}
+
+/* La capa de fondo sobresale 80 px por arriba y por abajo y se desvanece en ambos extremos,
+   así cada apartado se funde con el vecino en lugar de cortarse con una línea. */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: -80px 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    var(--texture),
+    radial-gradient(760px 420px at var(--glow-pos), var(--glow-a), transparent 70%),
+    radial-gradient(620px 360px at 94% 80%, var(--glow-b), transparent 70%),
+    linear-gradient(to bottom, transparent, var(--tint) 160px, var(--tint) calc(100% - 160px), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 140px, #000 calc(100% - 140px), transparent);
+}
+
+/* Se alternan tres texturas (puntos, líneas diagonales y cuadrícula) y, en las pares,
+   un tinte más marcado: cada apartado se distingue del vecino sin cortes bruscos. */
+.section:nth-of-type(3n + 2) {
+  --texture: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 16px);
+  --glow-pos: 92% 22%;
+}
+.section:nth-of-type(3n) {
+  --texture:
+    linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 34px 34px,
+    linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 34px 34px;
+  --glow-pos: 50% 22%;
+}
+.section:nth-of-type(even) {
+  --tint: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .inner {
