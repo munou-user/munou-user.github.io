@@ -15,17 +15,37 @@
 }
 
 .primary {
-  background: var(--text);
-  color: var(--bg);
+  position: relative;
+  overflow: hidden;
+  color: var(--accent-contrast);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 94%, #fff) 0%, var(--accent) 52%, color-mix(in srgb, var(--accent) 80%, #000) 100%);
+  border-color: color-mix(in srgb, var(--accent) 60%, #fff);
+  box-shadow:
+    0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+/* Reflejo curvo de gel en la mitad superior */
+.primary::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 50%;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, calc(var(--gloss) * 0.5)), rgba(255, 255, 255, 0.04));
+  pointer-events: none;
 }
 .primary:hover {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  filter: brightness(1.08) saturate(1.1);
 }
 
 .ghost {
   color: var(--text);
-  border-color: var(--border);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
 }
 .ghost:hover {
   border-color: var(--accent);

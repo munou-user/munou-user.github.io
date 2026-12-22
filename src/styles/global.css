@@ -35,30 +35,52 @@
 /* Tema oscuro (por defecto) */
 :root,
 :root[data-theme='dark'] {
-  --bg: #111114;
-  --surface: #1a1a1f;
-  --text: #f1e8cf;
-  --text-muted: #b9b19a;
-  --accent: #7fb58f;
-  --accent-contrast: #111114;
-  --accent-2: #e0875f;
-  --border: #2d2c2a;
+  --bg: #0a1519;
+  --surface: rgba(255, 255, 255, 0.06);
+  --text: #eef4e6;
+  --text-muted: #c4d5ce;
+  --accent: #8fd1a6;
+  /* Acento para texto sobre fondos con brillo verde (más oscuro en el tema claro) */
+  --accent-text: #8fd1a6;
+  /* Intensidad del reflejo de gel de los botones de vidrio */
+  --gloss: 0.26;
+  --accent-contrast: #08201a;
+  --accent-2: #f0956b;
+  --border: rgba(255, 255, 255, 0.16);
   --crest-field: #f1e8cf;
   --crest-eagle: #17171a;
+  /* Aero: vidrio ahumado */
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+  --glass-edge: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --sky:
+    radial-gradient(1100px 640px at 12% -8%, rgba(143, 209, 166, 0.30), transparent 62%),
+    radial-gradient(900px 600px at 98% 8%, rgba(90, 185, 215, 0.24), transparent 62%),
+    radial-gradient(800px 500px at 50% 112%, rgba(240, 149, 107, 0.12), transparent 60%),
+    linear-gradient(180deg, #0a1519, #0d2127 55%, #0a1519);
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --bg: #f6efdc;
-  --surface: #fbf7ea;
-  --text: #2b2a24;
-  --text-muted: #6b6757;
-  --accent: #3f6b4d;
+  --bg: #d9eef0;
+  --surface: rgba(255, 255, 255, 0.55);
+  --text: #12302b;
+  --text-muted: #2c4a44;
+  --accent: #1b6a50;
+  --accent-text: #0f4a36;
+  --gloss: 0.42;
   --accent-contrast: #ffffff;
   --accent-2: #a8482a;
-  --border: #ddd3b8;
+  --border: rgba(255, 255, 255, 0.75);
   --crest-field: #ecdfb4;
   --crest-eagle: #17171a;
+  --glass: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.45));
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 12px 30px -14px rgba(20, 90, 100, 0.45), inset 0 1px 0 #fff;
+  --sky:
+    radial-gradient(1000px 600px at 15% -10%, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(900px 600px at 100% 15%, rgba(170, 225, 190, 0.55), transparent 62%),
+    linear-gradient(180deg, #bfe4ee 0%, #d9eef0 45%, #e6f5e8 100%);
   color-scheme: light;
 }
 
@@ -76,7 +98,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--sky) fixed, var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--text-base);

@@ -2,7 +2,6 @@ import portrait from '../assets/portrait.webp'
 import { AnimatedName } from '../components/AnimatedName'
 import { Button } from '../components/Button'
 import { Icon } from '../components/Icon'
-import { cvUrl } from '../data/site'
 import { useLanguage } from '../i18n/languageState'
 import styles from './Hero.module.css'
 
@@ -22,7 +21,7 @@ export function Hero() {
             {profile.motto}
           </p>
           <div className={styles.actions}>
-            <Button href={cvUrl} download>
+            <Button href={ui.cvUrl} download>
               <Icon name="download" size={18} /> {ui.downloadCv}
             </Button>
             <Button href="#contacto" variant="ghost">

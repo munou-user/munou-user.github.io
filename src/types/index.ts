@@ -23,13 +23,33 @@ export interface Project {
   demoUrl?: string
   repoUrl?: string
   featured?: boolean
+  /** true = no se muestra en la web (los datos se conservan para poder reactivarlo). */
+  hidden?: boolean
 }
 
-export type SkillCategory = 'development' | 'operations' | 'languages'
+/** Nivel de dominio (o idiomas): agrupa las habilidades en la sección Habilidades. */
+export type SkillCategory = 'proficient' | 'working' | 'basic' | 'soft' | 'languages'
 
 export interface Skill {
   name: string
   category: SkillCategory
+}
+
+export interface Experience {
+  id: string
+  company: string
+  role: string
+  /** Periodo, ya formateado para el idioma (p. ej. "Sep. 2024 — Mar. 2026"). */
+  period: string
+  /** Logros y responsabilidades, una frase por elemento. */
+  bullets: string[]
+}
+
+export interface Education {
+  id: string
+  title: string
+  /** Estado y avance (p. ej. "En pausa · 50 % cursado"). */
+  status: string
 }
 
 export type SocialId = 'github' | 'linkedin'
@@ -54,6 +74,8 @@ export interface UiText {
   aboutTitle: string
   aboutAsideTitle: string
   aboutAsideText: string
+  experienceTitle: string
+  educationTitle: string
   projectsTitle: string
   technologiesLabel: string
   demo: string
@@ -81,12 +103,22 @@ export interface UiText {
   switchLangShort: string
   footerRights: string
   cvDisclaimer: string
+  /** Ruta del CV público en el idioma de la página (dentro de /public). */
+  cvUrl: string
+  game: {
+    label: string
+    /** Solo para lectores de pantalla (no se muestra): cómo se juega. */
+    hint: string
+    done: string
+  }
 }
 
 export interface Content {
   ui: UiText
   profile: Profile
   nav: NavItem[]
+  experience: Experience[]
+  education: Education[]
   projects: Project[]
   skills: Skill[]
   skillCategoryLabels: Record<SkillCategory, string>

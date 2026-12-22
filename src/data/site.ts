@@ -5,6 +5,3 @@
  * Vacío = el formulario muestra un aviso en lugar de enviar.
  */
 export const contactEndpoint: string = 'https://formspree.io/f/xvkrwajn'
-
-/** Ruta del CV público (sin datos sensibles) dentro de /public. */
-export const cvUrl = './cv.pdf'
