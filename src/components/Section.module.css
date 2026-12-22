@@ -107,17 +107,23 @@
 .title[data-in] + .rule {
   animation: kindle 800ms 350ms cubic-bezier(0.3, 0.6, 0.2, 1) backwards;
 }
+/* Los grupos (muchas etiquetas) usan solo opacidad y desplazamiento: el desenfoque y las sombras
+   animadas sobre tantos elementos daban tirones la primera vez que se dibujaban */
+.section [data-in][data-reveal='group'] {
+  animation: rise 500ms ease-out backwards;
+  animation-delay: var(--d, 0ms);
+}
 /* Cascada de los <li> dentro de un grupo (p. ej. las etiquetas de Habilidades) */
 .section [data-in][data-reveal='group'] li {
-  animation: pop 500ms ease-out backwards;
+  animation: pop 350ms ease-out backwards;
 }
-.section [data-in][data-reveal='group'] li:nth-child(1) { animation-delay: 250ms; }
-.section [data-in][data-reveal='group'] li:nth-child(2) { animation-delay: 330ms; }
-.section [data-in][data-reveal='group'] li:nth-child(3) { animation-delay: 410ms; }
-.section [data-in][data-reveal='group'] li:nth-child(4) { animation-delay: 490ms; }
-.section [data-in][data-reveal='group'] li:nth-child(5) { animation-delay: 570ms; }
-.section [data-in][data-reveal='group'] li:nth-child(6) { animation-delay: 650ms; }
-.section [data-in][data-reveal='group'] li:nth-child(n + 7) { animation-delay: 730ms; }
+.section [data-in][data-reveal='group'] li:nth-child(1) { animation-delay: 100ms; }
+.section [data-in][data-reveal='group'] li:nth-child(2) { animation-delay: 130ms; }
+.section [data-in][data-reveal='group'] li:nth-child(3) { animation-delay: 160ms; }
+.section [data-in][data-reveal='group'] li:nth-child(4) { animation-delay: 190ms; }
+.section [data-in][data-reveal='group'] li:nth-child(5) { animation-delay: 220ms; }
+.section [data-in][data-reveal='group'] li:nth-child(6) { animation-delay: 250ms; }
+.section [data-in][data-reveal='group'] li:nth-child(n + 7) { animation-delay: 280ms; }
 
 /* El título golpea la pantalla: entra grande y borroso, con calor, y se asienta */
 @keyframes forge {
@@ -198,15 +204,15 @@
   }
 }
 @keyframes pop {
-  0% {
+  from {
     opacity: 0;
-    transform: scale(0.6);
-    filter: brightness(2) blur(3px);
+    transform: scale(0.9);
   }
-  100% {
-    opacity: 1;
-    transform: none;
-    filter: none;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 

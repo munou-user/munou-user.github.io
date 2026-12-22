@@ -27,7 +27,7 @@ export function Section({ id, title, children }: SectionProps) {
           .filter((e) => e.isIntersecting)
           .forEach((e, i) => {
             const el = e.target as HTMLElement
-            el.style.setProperty('--d', `${i * 130}ms`)
+            el.style.setProperty('--d', `${i * 70}ms`)
             el.dataset.in = 'true'
             observer.unobserve(el)
           })
