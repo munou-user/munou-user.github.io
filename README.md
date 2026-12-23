@@ -103,8 +103,8 @@ bloquear en todas las pantallas.
 
 ## Pendiente
 
-Cifras y resultados en Experiencia, prueba en celular real, rendimiento movil y verificaciones en la
-web publicada. Detalle en `Planificacion_Portafolio.txt`.
+Aprobar y publicar los CV con cifras, enlace para Fotografia y video, revision de otra persona y volver
+a medir accesibilidad y contraste. Detalle en `Planificacion_Portafolio.txt`.
 
 ## Publicacion en GitHub Pages
 
