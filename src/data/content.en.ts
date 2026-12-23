@@ -39,7 +39,7 @@ export const en: Content = {
       bullets: [
         "We took over Entel's B2B Mobile and Fixed Services area (multi-channel business intake) in the middle of its digital transition, and tested a system based on Oracle Sales Cloud.",
         'After 3 months I was chosen as Back-Up for the Business Intake service in the Micro-Business segment: I kept the team operationally stable in a process of document validation, entering the deal into the system and its subsequent activation. I held that role for 1.5 years. We could enter up to 20–26 business deals a day.',
-        'Designed workflows that cut processing time and improved customer service indicators, and documented work processes with tools such as Bizagi and UiPath.',
+        'Designed workflows that cut processing time and improved customer service indicators, and documented work processes with tools such as Bizagi and UiPath. With the redesigned workflows, each business intake took about 30 minutes on average.',
         'Handled system errors on an ongoing basis, working with the development teams during contingencies that affected business intake.',
         "Also worked as an operations quality analyst for 6 months: I audited around 16–25 cases a day from the deals entered by the team and measured whether they met Entel's requirements and standards.",
       ],

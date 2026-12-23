@@ -39,7 +39,7 @@ export const es: Content = {
       bullets: [
         'Recibimos el área B2B de Servicios Móviles y Fijos (ingreso de negocios multicanal) de Entel en plena transición digital, y probamos un sistema basado en Oracle Sales Cloud.',
         'Tras 3 meses fui elegido Back-Up del servicio de Ingreso de Negocios del segmento Microempresas: mantenía la estabilidad operacional del equipo en un proceso de validación documental, ingreso del negocio al sistema y posterior activación. Ejercí ese rol durante 1,5 años. Podíamos ingresar hasta 20-26 negocios al día.',
-        'Diseñé workflows que reducían tiempos y mejoraban los indicadores de servicio al cliente, y documenté procesos de trabajo con herramientas como Bizagi y UiPath.',
+        'Diseñé workflows que reducían tiempos y mejoraban los indicadores de servicio al cliente, y documenté procesos de trabajo con herramientas como Bizagi y UiPath. Con los workflows rediseñados, cada ingreso de negocio tomaba en promedio unos 30 minutos.',
         'Gestioné errores de sistema de forma permanente, en comunicación con los equipos de desarrollo ante contingencias que afectaban el ingreso de negocios.',
         'También fui analista de calidad de operaciones durante 6 meses: auditaba alrededor de 16-25 casos al día de los negocios ingresados por el equipo y medía si cumplían los requisitos y estándares fijados por Entel.',
       ],
