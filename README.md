@@ -89,8 +89,12 @@ operaciones y workflows (4 anios) y desarrollador junior con IA. Para agregar un
 
 ## Calidad
 
-Accesibilidad 100 y buenas practicas 100 en la ultima medicion de Lighthouse (21 dic 2026). El
-rendimiento y el contraste hay que volver a medirlos: el diseno cambio despues (22 dic).
+Lighthouse movil (22 dic 2026, mediana de 3): rendimiento 73; FCP 1,0 s; LCP 2,6 s; 305 KiB.
+Accesibilidad y contraste: volver a medir.
+
+En celular (menos de 768 px): foto liviana `portrait-mobile.webp` (si cambia la foto, regenerarla),
+luces de la portada quietas y minijuego diferido (`LazyWindmill.tsx`). Las fuentes se cargan sin
+bloquear en todas las pantallas.
 
 ## Vista previa al compartir
 
