@@ -21,10 +21,14 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Las fuentes se cargan sin frenar el primer dibujo -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@600;700&family=Oswald:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" /></noscript>
 
     <!-- Aplica el tema antes de pintar para evitar el parpadeo claro -> oscuro -->
     <script>

@@ -1,4 +1,5 @@
 import portrait from '../assets/portrait.webp'
+import portraitMobile from '../assets/portrait-mobile.webp'
 import { AnimatedName } from '../components/AnimatedName'
 import { Button } from '../components/Button'
 import { Icon } from '../components/Icon'
@@ -31,14 +32,18 @@ export function Hero() {
           <p className={styles.disclaimer}>{ui.cvDisclaimer}</p>
         </div>
         <div className={styles.frame}>
-          <img
-            className={styles.portrait}
-            src={portrait}
-            alt={profile.portraitAlt}
-            width={836}
-            height={1111}
-            fetchPriority="high"
-          />
+          <picture>
+            {/* Copia liviana solo para pantallas de celular; el resto usa el original */}
+            <source media="(max-width: 767px)" srcSet={portraitMobile} />
+            <img
+              className={styles.portrait}
+              src={portrait}
+              alt={profile.portraitAlt}
+              width={836}
+              height={1111}
+              fetchPriority="high"
+            />
+          </picture>
         </div>
       </section>
     </div>

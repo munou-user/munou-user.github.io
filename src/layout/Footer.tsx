@@ -1,5 +1,5 @@
 import { Icon } from '../components/Icon'
-import { WindmillGame } from '../components/WindmillGame'
+import { LazyWindmill } from '../components/LazyWindmill'
 import { socialLinks } from '../data/social'
 import { useLanguage } from '../i18n/languageState'
 import styles from './Footer.module.css'
@@ -10,7 +10,7 @@ export function Footer() {
   const { t } = useLanguage()
   return (
     <footer className={styles.footer}>
-      <WindmillGame />
+      <LazyWindmill />
       <div className={styles.bar}>
         <p>
           © {year} {t.profile.name}. {t.ui.footerRights}.

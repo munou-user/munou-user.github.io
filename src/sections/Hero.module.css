@@ -131,6 +131,15 @@
   height: auto;
 }
 
+/* En celular las luces quedan quietas: menos trabajo para el procesador */
+@media (max-width: 767px) {
+  .backdrop::before,
+  .backdrop::after {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 @media (min-width: 768px) {
   .backdrop::before {
     background: radial-gradient(ellipse 55% 75% at 72% 55%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 70%);
