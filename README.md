@@ -27,7 +27,7 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
 - `src/types/` tipos TypeScript
 - `src/hooks/` useTheme, useActiveSection
 - `src/styles/` variables y estilos globales (tema claro/oscuro)
-- `src/assets/` retrato sin fondo (portrait.webp)
+- `src/assets/` retrato sin fondo (portrait.webp), se muestra sin filtros de color
 - `docs/` planificacion y referencia de diseno
 
 ## Animaciones
