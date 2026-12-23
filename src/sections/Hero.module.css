@@ -129,9 +129,6 @@
   display: block;
   width: 100%;
   height: auto;
-  /* Retoque por CSS (el archivo original no se toca): más contraste y color, algo menos de brillo
-     y un toque cálido para que el tono de piel se vea más natural y menos lavado */
-  filter: saturate(0.92) contrast(1.1) brightness(0.93) sepia(0.1) blur(0.3px);
 }
 
 @media (min-width: 768px) {
