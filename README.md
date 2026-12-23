@@ -39,10 +39,12 @@ habilidades y textos de la interfaz, uno por idioma), `social.ts` (enlaces) y `s
 
 ## Estilo visual (Aero)
 
-Fondo oscuro/claro con "vidrio" translucido (estilo Frutiger Aero sobrio): tokens `--glass`,
-`--glass-edge`, `--glass-shadow` y `--sky` en `src/styles/global.css`. Botones EN y tema son capsulas
-de vidrio con reflejo (`Heraldic.module.css`); el boton principal es tipo gel. Sin burbujas ni lema.
-Fuentes: Cinzel, Cormorant Garamond, Oswald y Poppins.
+Fondo oscuro/claro con superficies translucidas tipo "vidrio" (estilo Frutiger Aero sobrio): tokens
+`--glass`, `--glass-edge`, `--glass-shadow` y `--sky` en `src/styles/global.css`. El desenfoque
+(`backdrop-filter`) se usa solo en el encabezado. Fuentes: Cinzel, Cormorant Garamond, Oswald y Poppins.
+
+**Rendimiento al hacer scroll:** no volver a agregar animaciones de aparicion, desenfoque en las
+tarjetas ni fondo `fixed`; daban tirones en la primera carga en Edge.
 
 ## Formulario de contacto
 
@@ -85,10 +87,10 @@ Nociones (desarrollo con apoyo de IA), Competencias blandas e Idiomas. Posiciona
 operaciones y workflows (4 anios) y desarrollador junior con IA. Para agregar un grupo, ampliar
 `SkillCategory` en `src/types/index.ts`.
 
-## Calidad (Lighthouse, 21 dic 2026, tras la ultima tanda de cambios)
+## Calidad
 
-Movil: rendimiento 68, accesibilidad 100, buenas practicas 100, SEO 100. Escritorio: 88/100/100/100.
-Contraste del texto (medido sobre el fondo real, ambos temas): 0 fallos. Mejoras posibles: foto mas liviana, fuentes sin bloqueo, coste del vidrio, `robots.txt`.
+Accesibilidad 100 y buenas practicas 100 en la ultima medicion de Lighthouse (21 dic 2026). El
+rendimiento y el contraste hay que volver a medirlos: el diseno cambio despues (22 dic).
 
 ## Vista previa al compartir
 
